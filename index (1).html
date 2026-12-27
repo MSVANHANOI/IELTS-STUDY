@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kho Tài Liệu Luyện Nghe &amp; Từ Vựng IELTS 11–20 (Lộ Trình 12 Bước)</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #3b82f6;
+    --accent: #0d9488;
+    --accent-bg: #f0fdfa;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --warning: #d97706;
+    --error: #dc2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+
+  /* Password Lock Screen Overlay */
+  #lockScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .lock-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+  }
+  .lock-icon {
+    width: 56px;
+    height: 56px;
+    background: #eff6ff;
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin: 0 auto 14px;
+  }
+  .lock-card h2 { font-size: 1.25rem; color: var(--primary); margin-bottom: 6px; }
+  .lock-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 20px; }
+  .lock-input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    text-align: center;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+  .lock-input:focus { border-color: var(--primary); }
+  .lock-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--primary);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .lock-btn:hover { background: #1d4ed8; }
+  .lock-err { color: var(--error); font-size: 0.85rem; font-weight: 600; margin-top: 10px; min-height: 20px; }
+  #mainApp { display: none; }
+
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+    color: #fff;
+    padding: 34px 20px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  }
+  header h1 { font-size: 1.7rem; margin-bottom: 8px; }
+  header p { font-size: 0.95rem; opacity: 0.92; max-width: 740px; margin: 0 auto; }
+
+  .container { max-width: 1060px; margin: 24px auto; padding: 0 16px; }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #fff;
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 240px;
+    padding: 9px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    outline: none;
+  }
+  .search-box:focus { border-color: var(--primary); }
+
+  .select-ctrl {
+    padding: 9px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: #fff;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .filter-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .filter-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-right: 2px; }
+  .filter-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: var(--text);
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .group-btn {
+    padding: 6px 12px;
+    border: 1px solid #99f6e4;
+    border-radius: 8px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 0.83rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .group-btn.active, .group-btn:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .stats-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .stat-pill {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  /* Accordion Sections */
+  .book-section {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+  }
+  .book-header {
+    padding: 14px 18px;
+    background: #eff6ff;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+  .book-header:hover { background: #dbeafe; }
+  .book-title { font-size: 1.12rem; color: var(--primary); font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .book-meta { font-size: 0.84rem; font-weight: 600; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+  .book-body { padding: 18px; display: block; }
+  .book-section.collapsed .book-body { display: none; }
+
+  /* Cards */
+  .lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 14px;
+  }
+  .lesson-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .lesson-card.ready-card { border-color: #86efac; background: #f0fdf4; }
+  .lesson-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 4px;
+  }
+  .badge-sec {
+    background: #eff6ff;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  .badge-ready { background: #dcfce7; color: var(--success); font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+  .badge-soon { background: #fef3c7; color: var(--warning); font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+
+  .topic-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-bg);
+    border: 1px solid #ccfbf1;
+    padding: 2px 8px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+  }
+  .lesson-card h3 { font-size: 0.98rem; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+  .lesson-desc { font-size: 0.83rem; color: var(--muted); margin-bottom: 10px; }
+  .lesson-file {
+    font-family: monospace;
+    font-size: 0.76rem;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 4px 7px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    word-break: break-all;
+  }
+  .btn-open {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.86rem;
+    padding: 8px 12px;
+    border-radius: 7px;
+    transition: background 0.2s;
+  }
+  .btn-open:hover { background: #1d4ed8; }
+  .btn-disabled {
+    display: block;
+    text-align: center;
+    background: #e2e8f0;
+    color: #94a3b8;
+    font-weight: 600;
+    font-size: 0.86rem;
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: not-allowed;
+  }
+
+  .guide-box {
+    background: var(--accent-bg);
+    border: 1px solid #99f6e4;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-top: 28px;
+    font-size: 0.9rem;
+  }
+  .guide-box h4 { color: var(--accent); margin-bottom: 6px; font-size: 1rem; }
+  .guide-box code { background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #cbd5e1; }
+</style>
+</head>
+<body>
+
+<!-- MÀN HÌNH KHÓA MẬT KHẨU TRANG CHỦ -->
+<div id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-icon">🔒</div>
+    <h2>Kho Tài Liệu IELTS 11–20</h2>
+    <p>Vui lòng nhập mật khẩu để truy cập danh sách bài học.</p>
+    <input type="password" id="pwdInput" class="lock-input" placeholder="Nhập mật khẩu..." onkeyup="if(event.key==='Enter') unlockPage()">
+    <button class="lock-btn" onclick="unlockPage()">Mở khóa trang chủ</button>
+    <div id="lockError" class="lock-err"></div>
+  </div>
+</div>
+
+<!-- NỘI DUNG TRANG CHỦ MỤC LỤC -->
+<div id="mainApp">
+  <header>
+    <h1>IELTS Listening &amp; Vocabulary Hub (Cam 11 – Cam 20)</h1>
+    <p>Hệ thống 160 bài luyện nghe &amp; từ vựng chuyên sâu theo lộ trình 12 bước (Phát âm IPA – Word Formation – Paraphrase – Dictation – Flashcards – Speaking)</p>
+    <div style="margin-top:14px;">
+      <button onclick="lockPage()" style="background:#fee2e2; color:#991b1b; border:1px solid #fecaca; border-radius:6px; padding:5px 12px; font-size:0.85rem; font-weight:600; cursor:pointer;">🔒 Khóa trang chủ</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <input type="text" id="searchInput" class="search-box" placeholder="Tìm theo chủ đề, tên bài hoặc mã tệp (vd: cam14, excursions, map, sec2)..." onkeyup="renderCatalog()">
+        <select id="bookFilter" class="select-ctrl" onchange="renderCatalog()">
+          <option value="all">📚 Tất cả sách (Cam 11–20)</option>
+        </select>
+        <select id="secFilter" class="select-ctrl" onchange="renderCatalog()">
+          <option value="all">🎧 Tất cả Sections (1–4)</option>
+          <option value="1">Section / Part 1 (Hội thoại đời sống)</option>
+          <option value="2">Section / Part 2 (Độc thoại xã hội &amp; Bản đồ)</option>
+          <option value="3">Section / Part 3 (Thảo luận học thuật)</option>
+          <option value="4">Section / Part 4 (Bài giảng chuyên đề)</option>
+        </select>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="filter-group">
+          <span class="filter-label">Trạng thái:</span>
+          <button class="filter-btn active" onclick="setFilter('all', this)">Tất cả</button>
+          <button class="filter-btn" onclick="setFilter('ready', this)">✅ Đã sẵn sàng</button>
+          <button class="filter-btn" onclick="setFilter('soon', this)">⏳ Sắp cập nhật</button>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Phân nhóm theo:</span>
+          <button class="group-btn active" onclick="setGroupMode('book', this)">📚 Theo Sách (Cam 11–20)</button>
+          <button class="group-btn" onclick="setGroupMode('section', this)">🎧 Theo Dạng Bài (Part 1–4)</button>
+          <button class="group-btn" onclick="setGroupMode('topic', this)">🏷️ Theo Nhóm Chủ Đề</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-bar" id="statsBar"></div>
+    <div id="catalogContainer"></div>
+
+    <div class="guide-box">
+      <h4>📌 Hướng dẫn cập nhật bài học &amp; chủ đề mới trên GitHub Pages</h4>
+      <p>1. Tải tệp bài học mới (đúng tên chữ thường trên thẻ, ví dụ <code>lis-cam14-test4-sec3.html</code>) vào cùng thư mục gốc với <code>index.html</code>.<br>
+      2. Mở <code>index.html</code> trên GitHub → bấm <strong>Edit</strong> → thêm tên tệp vào danh sách <code>readyFiles</code> (và cập nhật tiêu đề/chủ đề trong <code>customLessons</code> nếu muốn) → bấm <strong>Commit changes</strong>.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const PASS_HASH = "msvan123456";
+const STORAGE_KEY = "lis_cam14_t4_s2_unlocked";
+
+function checkAuthOnLoad() {
+  if (sessionStorage.getItem(STORAGE_KEY) === "true") {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("mainApp").style.display = "block";
+  }
+}
+
+function unlockPage() {
+  const val = document.getElementById("pwdInput").value.trim();
+  const errEl = document.getElementById("lockError");
+  if (val === PASS_HASH) {
+    sessionStorage.setItem(STORAGE_KEY, "true");
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("mainApp").style.display = "block";
+    errEl.innerText = "";
+  } else {
+    errEl.innerText = "Mật khẩu không chính xác. Vui lòng thử lại!";
+    document.getElementById("pwdInput").value = "";
+    document.getElementById("pwdInput").focus();
+  }
+}
+
+function lockPage() {
+  sessionStorage.removeItem(STORAGE_KEY);
+  document.getElementById("pwdInput").value = "";
+  document.getElementById("mainApp").style.display = "none";
+  document.getElementById("lockScreen").style.display = "flex";
+}
+
+checkAuthOnLoad();
+
+// =========================================================================
+// CẤU HÌNH BÀI ĐÃ SẴN SÀNG & THÔNG TIN CHỦ ĐỀ CHI TIẾT
+// =========================================================================
+const readyFiles = new Set([
+  "lis-cam14-test4-sec2.html"
+]);
+
+const customLessons = {
+  "lis-cam14-test4-sec2.html": {
+    title: "Excursions & Evening Entertainment at a Hotel",
+    topicCategory: "Du lịch & Giải trí (Tourism & Leisure)",
+    desc: "Từ vựng du ngoạn, giải trí buổi tối, bẫy Paraphrase Q11–20 & Speaking Part 1–2."
+  },
+  "lis-cam14-test4-sec1.html": {
+    title: "Enquiry about Booking a Hotel / Event",
+    topicCategory: "Dịch vụ & Đặt chỗ (Booking & Services)",
+    desc: "Hội thoại đặt dịch vụ, số liệu, ngày tháng & đánh vần tên riêng."
+  },
+  "lis-cam14-test4-sec3.html": {
+    title: "Academic Research & Assignment Discussion",
+    topicCategory: "Giáo dục & Nghiên cứu (Education & Research)",
+    desc: "Thảo luận đồ án sinh viên, từ vựng học thuật & Multiple Choice."
+  },
+  "lis-cam14-test4-sec4.html": {
+    title: "Academic Lecture: History & Science",
+    topicCategory: "Khoa học & Lịch sử (Science & History)",
+    desc: "Bài giảng chuyên đề, cấu tạo từ nâng cao & điền từ Note Completion."
+  }
+};
+
+// Nhãn mặc định theo từng Section/Part để tất cả 160 bài đều có chủ đề rõ ràng
+const defaultSecMeta = {
+  1: {
+    secGroup: "Part 1: Hội thoại đời sống & Dịch vụ (Form Completion)",
+    topicCategory: "Dịch vụ & Đời sống (Services & Daily Life)",
+    desc: "Hội thoại 2 người về đặt phòng, đăng ký khóa học, việc làm & thông tin cá nhân."
+  },
+  2: {
+    secGroup: "Part 2: Độc thoại xã hội & Bản đồ (Map / Matching)",
+    topicCategory: "Du lịch, Địa điểm & Cộng đồng (Places & Tourism)",
+    desc: "Giới thiệu khu tham quan, cơ sở vật chất, hướng dẫn bản đồ & sự kiện."
+  },
+  3: {
+    secGroup: "Part 3: Thảo luận học thuật (Academic Discussion)",
+    topicCategory: "Giáo dục & Nghiên cứu (Education & Research)",
+    desc: "Trao đổi giữa sinh viên và giảng viên về bài tập nhóm, khảo sát & luận văn."
+  },
+  4: {
+    secGroup: "Part 4: Bài giảng học thuật chuyên sâu (Academic Lecture)",
+    topicCategory: "Khoa học, Môi trường & Lịch sử (Science & Nature)",
+    desc: "Bài thuyết trình học thuật về sinh học, môi trường, lịch sử & công nghệ."
+  }
+};
+
+const lessonsData = [];
+
+for (let cam = 11; cam <= 20; cam++) {
+  for (let test = 1; test <= 4; test++) {
+    for (let sec = 1; sec <= 4; sec++) {
+      const fileName = `lis-cam${cam}-test${test}-sec${sec}.html`;
+      const isReady = readyFiles.has(fileName);
+      const custom = customLessons[fileName] || {};
+      const defMeta = defaultSecMeta[sec];
+
+      lessonsData.push({
+        cam: cam,
+        book: `Cambridge IELTS ${cam}`,
+        sec: sec,
+        secGroup: defMeta.secGroup,
+        testLabel: `Test ${test} – Section ${sec}`,
+        title: custom.title || `Cambridge ${cam} – Test ${test} – Section ${sec}`,
+        topicCategory: custom.topicCategory || defMeta.topicCategory,
+        desc: custom.desc || defMeta.desc,
+        file: fileName,
+        status: isReady ? "ready" : "soon"
+      });
+    }
+  }
+}
+
+// Populate Book Select
+const bookSelect = document.getElementById('bookFilter');
+for (let cam = 11; cam <= 20; cam++) {
+  const opt = document.createElement('option');
+  opt.value = `Cambridge IELTS ${cam}`;
+  opt.textContent = `Cambridge IELTS ${cam}`;
+  bookSelect.appendChild(opt);
+}
+
+let currentFilter = 'all';
+let groupMode = 'book'; // 'book' | 'section' | 'topic'
+
+function setFilter(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCatalog();
+}
+
+function setGroupMode(mode, btn) {
+  groupMode = mode;
+  document.querySelectorAll('.group-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCatalog();
+}
+
+function toggleBookSection(headerEl) {
+  headerEl.parentElement.classList.toggle('collapsed');
+}
+
+function renderCatalog() {
+  const query = document.getElementById('searchInput').value.trim().toLowerCase();
+  const selectedBook = document.getElementById('bookFilter').value;
+  const selectedSec = document.getElementById('secFilter').value;
+  const container = document.getElementById('catalogContainer');
+  const statsBar = document.getElementById('statsBar');
+  container.innerHTML = '';
+
+  const totalReady = lessonsData.filter(x => x.status === 'ready').length;
+  const totalAll = lessonsData.length;
+  statsBar.innerHTML = `
+    <span class="stat-pill" style="color:var(--success);">✅ Đã sẵn sàng: ${totalReady} bài</span>
+    <span class="stat-pill" style="color:var(--warning);">⏳ Sắp cập nhật: ${totalAll - totalReady} bài</span>
+    <span class="stat-pill">📚 Tổng khung: ${totalAll} bài (Cam 11–20)</span>
+  `;
+
+  const filtered = lessonsData.filter(item => {
+    const matchFilter = currentFilter === 'all' || item.status === currentFilter;
+    const matchBook = selectedBook === 'all' || item.book === selectedBook;
+    const matchSec = selectedSec === 'all' || String(item.sec) === selectedSec;
+    const matchQuery = !query ||
+      item.book.toLowerCase().includes(query) ||
+      item.testLabel.toLowerCase().includes(query) ||
+      item.title.toLowerCase().includes(query) ||
+      item.topicCategory.toLowerCase().includes(query) ||
+      item.desc.toLowerCase().includes(query) ||
+      item.file.toLowerCase().includes(query);
+    return matchFilter && matchBook && matchSec && matchQuery;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<p style="text-align:center; color:#64748b; padding:30px;">Không tìm thấy bài học phù hợp.</p>';
+    return;
+  }
+
+  // Group items according to groupMode
+  const groups = {};
+  filtered.forEach(item => {
+    let key = item.book;
+    if (groupMode === 'section') key = item.secGroup;
+    if (groupMode === 'topic') key = item.topicCategory;
+    if (!groups[key]) groups[key] = [];
+    groups[key].push(item);
+  });
+
+  Object.keys(groups).forEach(groupName => {
+    const items = groups[groupName];
+    const readyCount = items.filter(i => i.status === 'ready').length;
+    const shouldExpand = readyCount > 0 || query !== '' || selectedBook !== 'all' || selectedSec !== 'all' || currentFilter !== 'all';
+
+    let cardsHtml = items.map(item => {
+      const isReady = item.status === 'ready';
+      const statusBadge = isReady
+        ? `<span class="badge-ready">● Sẵn sàng 🔒</span>`
+        : `<span class="badge-soon">⏳ Sắp có</span>`;
+
+      const actionBtn = isReady
+        ? `<a href="${item.file}" class="btn-open">Mở bài học 12 bước →</a>`
+        : `<span class="btn-disabled">Chưa cập nhật</span>`;
+
+      const cardContextBadge = groupMode === 'book'
+        ? item.testLabel
+        : `${item.book} • ${item.testLabel}`;
+
+      return `
+        <div class="lesson-card ${isReady ? 'ready-card' : ''}">
+          <div>
+            <div class="card-top">
+              <span class="badge-sec">${cardContextBadge}</span>
+              ${statusBadge}
+            </div>
+            <div class="topic-tag">🏷️ ${item.topicCategory}</div>
+            <h3>${item.title}</h3>
+            <p class="lesson-desc">${item.desc}</p>
+          </div>
+          <div>
+            <div class="lesson-file">📄 ${item.file}</div>
+            ${actionBtn}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const groupIcon = groupMode === 'book' ? '📚' : (groupMode === 'section' ? '🎧' : '🏷️');
+
+    container.innerHTML += `
+      <div class="book-section ${shouldExpand ? '' : 'collapsed'}">
+        <div class="book-header" onclick="toggleBookSection(this)">
+          <div class="book-title">${groupIcon} ${groupName}</div>
+          <div class="book-meta">
+            <span>${readyCount}/${items.length} bài sẵn sàng</span>
+            <span>▼</span>
+          </div>
+        </div>
+        <div class="book-body">
+          <div class="lesson-grid">${cardsHtml}</div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+renderCatalog();
+</script>
+
+</body>
+</html>
