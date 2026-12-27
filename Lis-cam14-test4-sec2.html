@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge IELTS 14 - Test 4 - Section 2: Lộ Trình 12 Bước Chuyên Sâu</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #3b82f6;
+    --accent: #0d9488;
+    --accent-bg: #f0fdfa;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --error: #dc2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), #1e40af);
+    color: #fff;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  header h1 { font-size: 1.7rem; margin-bottom: 6px; }
+  header p { font-size: 0.95rem; opacity: 0.9; }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--primary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #eff6ff;
+    transition: all 0.2s;
+  }
+  nav a:hover { background: var(--primary); color: #fff; }
+  .container { max-width: 1020px; margin: 24px auto; padding: 0 16px; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .step-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  h2 { font-size: 1.32rem; color: var(--primary); margin-bottom: 10px; }
+  p.desc { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+  th { background: #eff6ff; color: var(--primary); font-weight: 700; }
+  tr:nth-child(even) { background: #f8fafc; }
+
+  /* Audio Buttons */
+  .btn-speak {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: 0.15s;
+  }
+  .btn-speak:hover { background: #0284c7; color: #fff; }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-secondary {
+    background: #f1f5f9;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { background: #e2e8f0; }
+
+  /* Word Formation Cards */
+  .wf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .wf-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: #f8fafc;
+  }
+  .wf-card h4 { color: var(--primary); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+  .wf-formula { font-family: monospace; background: #e0e7ff; padding: 4px 8px; border-radius: 5px; font-size: 0.88rem; display: inline-block; margin-bottom: 6px; }
+
+  /* Script & Self Check */
+  .script-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--accent);
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 0.96rem;
+    line-height: 1.75;
+  }
+  .qa-item { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+  .qa-ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); color: var(--success); font-weight: 500; }
+
+  /* Flashcards */
+  .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .fc-card {
+    perspective: 1000px;
+    height: 195px;
+    cursor: pointer;
+  }
+  .fc-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.55s;
+    transform-style: preserve-3d;
+  }
+  .fc-card.flipped .fc-inner { transform: rotateY(180deg); }
+  .fc-front, .fc-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+  }
+  .fc-front { background: #ffffff; }
+  .fc-back { background: var(--accent-bg); border-color: #99f6e4; transform: rotateY(180deg); }
+  .fc-term { font-size: 1.15rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .fc-ipa { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; }
+  .fc-hint { font-size: 0.75rem; color: var(--muted); position: absolute; bottom: 8px; }
+
+  /* Quizzes & Dictation App */
+  .quiz-q { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-top: 8px; }
+  .quiz-opt {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.9rem;
+  }
+  .quiz-opt:hover { background: #eff6ff; }
+  .quiz-opt.correct { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 600; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: var(--error); color: #7f1d1d; }
+
+  .dict-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+  }
+  .dict-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 0.93rem;
+    width: 155px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .dict-input.ok { border-color: var(--success); background: #dcfce7; color: #14532d; }
+  .dict-input.bad { border-color: var(--error); background: #fee2e2; color: #7f1d1d; }
+
+  /* Word Family Cards */
+  .wfam-card { height: 245px; }
+  .wfam-back { align-items: flex-start; text-align: left; font-size: 0.85rem; overflow-y: auto; justify-content: flex-start; }
+
+  /* Speaking Section */
+  .spk-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .hl { background: #fef08a; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cambridge IELTS 14 – Test 4 – Section 2</h1>
+  <p>Chủ đề: Excursions &amp; Evening Entertainment at a Hotel | Lộ Trình 12 Bước Chuyên Sâu (Học Ngoại Tuyến)</p>
+  <div style="margin-top:12px;">
+    <button class="btn-speak" onclick="speakText('Welcome to Cambridge IELTS 14, Test 4, Section 2. Let us master vocabulary and listening skills!')">🔊 Kiểm tra âm thanh (Test Audio)</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#step1">Bước 1: Core Vocab</a>
+  <a href="#step2">Bước 2: Word Formation</a>
+  <a href="#step3">Bước 3: Paraphrases</a>
+  <a href="#step4">Bước 4: Dictation Script</a>
+  <a href="#step5">Bước 5: Self-Check</a>
+  <a href="#step6">Bước 6: Flashcards &amp; Quiz</a>
+  <a href="#step7">Bước 7: App Nghe Điền Từ</a>
+  <a href="#step8">Bước 8: Word Family</a>
+  <a href="#step9">Bước 9: Word Form Quiz</a>
+  <a href="#step10">Bước 10: Phrasal Verbs &amp; Idioms</a>
+  <a href="#step11">Bước 11: Speaking Part 1 &amp; 2</a>
+  <a href="#step12">Bước 12: Offline Ready</a>
+</nav>
+
+<div class="container">
+
+  <!-- STEP 1 -->
+  <section id="step1">
+    <span class="step-badge">Bước 1</span>
+    <h2>Bảng Từ Vựng Cốt Lõi &amp; Phiên Âm IPA (Core Vocabulary)</h2>
+    <p class="desc">Nắm vững phát âm, trọng âm và nghĩa của 16 từ/cụm từ khóa xuất hiện xuyên suốt bài nghe. Nhấn nút 🔊 để nghe phát âm chuẩn.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nhóm chủ đề</th>
+            <th>Thuật ngữ / Cụm từ</th>
+            <th>Phát âm</th>
+            <th>Phiên âm IPA</th>
+            <th>Nghĩa tiếng Việt</th>
+          </tr>
+        </thead>
+        <tbody id="coreVocabBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section id="step2">
+    <span class="step-badge">Bước 2</span>
+    <h2>Giải Mã Cấu Tạo Từ &amp; Mở Rộng Vốn Từ (Word Formation)</h2>
+    <p class="desc">Áp dụng kỹ thuật tách tiền tố (prefix) – gốc từ (root) – hậu tố (suffix) để đoán nghĩa nhanh các từ vựng nâng cao trong bài nghe.</p>
+    <div class="wf-grid">
+      <div class="wf-card">
+        <h4>1. Excursion <button class="btn-speak" onclick="speakText('excursion')">🔊</button></h4>
+        <div class="wf-formula">ex- (ra ngoài) + curs (chạy/đi) + -ion (N)</div>
+        <p><strong>Nghĩa:</strong> Chuyến đi chơi ngắn, du ngoạn.<br><strong>Mở rộng:</strong> <em>incursion</em> (sự xâm nhập), <em>precursor</em> (tiền thân).</p>
+      </div>
+      <div class="wf-card">
+        <h4>2. Observatory <button class="btn-speak" onclick="speakText('observatory')">🔊</button></h4>
+        <div class="wf-formula">observ(e) (quan sát) + -atory (nơi chốn)</div>
+        <p><strong>Nghĩa:</strong> Đài quan sát / đài thiên văn.<br><strong>Mở rộng:</strong> <em>laboratory</em> (phòng thí nghiệm), <em>dormitory</em> (ký túc xá).</p>
+      </div>
+      <div class="wf-card">
+        <h4>3. Equestrian <button class="btn-speak" onclick="speakText('equestrian')">🔊</button></h4>
+        <div class="wf-formula">equus (gốc Latinh: ngựa) + -ian (thuộc về)</div>
+        <p><strong>Nghĩa:</strong> Thuộc về cưỡi ngựa.<br><strong>Mở rộng:</strong> <em>equine</em> (thuộc họ ngựa).</p>
+      </div>
+      <div class="wf-card">
+        <h4>4. Medieval <button class="btn-speak" onclick="speakText('medieval')">🔊</button></h4>
+        <div class="wf-formula">medi- (ở giữa) + ev(um) (thời đại) + -al (Adj)</div>
+        <p><strong>Nghĩa:</strong> Thuộc thời Trung cổ (giữa Cổ đại và Hiện đại).<br><strong>Mở rộng:</strong> <em>coeval</em> (cùng thời đại), <em>primeval</em> (nguyên thủy).</p>
+      </div>
+      <div class="wf-card">
+        <h4>5. Cutlery <button class="btn-speak" onclick="speakText('cutlery')">🔊</button></h4>
+        <div class="wf-formula">cut (cắt) + -lery (bộ đồ dùng)</div>
+        <p><strong>Nghĩa:</strong> Bộ dụng cụ ăn uống bằng kim loại (dao, nĩa, thìa).<br><strong>Mở rộng:</strong> <em>crockery</em> (đồ sành sứ).</p>
+      </div>
+      <div class="wf-card">
+        <h4>6. Waterproof <button class="btn-speak" onclick="speakText('waterproof')">🔊</button></h4>
+        <div class="wf-formula">water (nước) + -proof (chống lại)</div>
+        <p><strong>Nghĩa:</strong> Chống thấm nước / áo mưa.<br><strong>Mở rộng:</strong> <em>soundproof</em> (cách âm), <em>bulletproof</em> (chống đạn).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section id="step3">
+    <span class="step-badge">Bước 3</span>
+    <h2>Bảng Từ Khóa Paraphrase "Ăn Điểm" (Questions 11–20)</h2>
+    <p class="desc">Trong IELTS Listening, đáp án trên đề thi luôn được diễn đạt lại (paraphrase) bằng từ đồng nghĩa trong băng nghe. Đây là chìa khóa để tránh bẫy.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Câu hỏi</th>
+            <th>Đáp án trên đề thi</th>
+            <th>Cách diễn đạt trong Audio (Paraphrase)</th>
+            <th>Phân tích bẫy (Distractors)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Q11. Dolphin watching</strong></td>
+            <td><strong>G</strong> (fully booked today)</td>
+            <td>"...today's afternoon sailing is completely full / no places left today."</td>
+            <td>Bẫy <em>E (no charge)</em>: Người nói nhắc đến việc hoàn tiền/đi lại miễn phí <strong>nếu</strong> không thấy cá heo, không phải chuyến đi miễn phí.</td>
+          </tr>
+          <tr>
+            <td><strong>Q12. Forest walk</strong></td>
+            <td><strong>D</strong> (food included)</td>
+            <td>"...stop halfway and provide sandwiches and a drink."</td>
+            <td>Cần mang áo mưa (waterproof) vì đường ẩm ướt, nhưng đồ ăn trưa nhẹ đã bao gồm.</td>
+          </tr>
+          <tr>
+            <td><strong>Q13. Cycle trip</strong></td>
+            <td><strong>A</strong> (all downhill)</td>
+            <td>"...route goes gently down to the coast, no steep climbs."</td>
+            <td>Xe tải chở người và xe đạp lên đỉnh đồi trước, nên toàn bộ hành trình đạp chỉ đổ dốc.</td>
+          </tr>
+          <tr>
+            <td><strong>Q14. Local craft tour</strong></td>
+            <td><strong>E</strong> (no charge)</td>
+            <td>"...the hotel covers the cost / completely free for guests."</td>
+            <td>Đừng nhầm với Q11; chuyến thăm làng nghề này mới thực sự miễn phí 100%.</td>
+          </tr>
+          <tr>
+            <td><strong>Q15. Observatory trip</strong></td>
+            <td><strong>F</strong> (swimming possible)</td>
+            <td>"...stop at a crystal-clear lake where you can take a dip / swim."</td>
+            <td>Ngoài ngắm sao, lịch trình có ghé hồ nước cho khách bơi lội.</td>
+          </tr>
+          <tr>
+            <td><strong>Q16. Horse riding</strong></td>
+            <td><strong>B</strong> (suitable for beginners)</td>
+            <td>"...welcomes people who have never ridden a horse before."</td>
+            <td>Có phân nhóm cho người mới bắt đầu và người biết cưỡi (canter trên bãi biển).</td>
+          </tr>
+          <tr>
+            <td><strong>Q17–18. Musical Favourites</strong></td>
+            <td><strong>B</strong> (book in advance)<br><strong>D</strong> (meet the performers)</td>
+            <td>"Demand is huge so reserve tickets early" &amp; "chat with the cast afterwards."</td>
+            <td>Không đợi đến phút chót mới mua vé; dàn diễn viên xuống giao lưu cuối giờ.</td>
+          </tr>
+          <tr>
+            <td><strong>Q19–20. Castle Feast</strong></td>
+            <td><strong>A</strong> (dance after the meal)<br><strong>D</strong> (knives and forks not used)</td>
+            <td>"dancing in the ballroom afterwards" &amp; "eat with your hands instead of cutlery."</td>
+            <td>Ăn gà nguyên con bằng tay kiểu Trung cổ, sau đó khiêu vũ tại đại sảnh.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section id="step4">
+    <span class="step-badge">Bước 4</span>
+    <h2>Luyện Đọc &amp; Nghe Chép Chính Tả Đoạn Hội Thoại Mẫu (Dictation Script)</h2>
+    <p class="desc">Bấm nút nghe toàn đoạn hoặc đọc to theo ngữ điệu, chú ý nối âm và trọng âm rơi vào các từ khóa đáp án.</p>
+    <div style="margin-bottom:12px; display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn-primary" onclick="speakText(document.getElementById('sampleScript').innerText, 0.92)">🔊 Nghe tốc độ chuẩn (0.92x)</button>
+      <button class="btn-secondary" onclick="speakText(document.getElementById('sampleScript').innerText, 0.72)">🐢 Nghe chậm luyện chép (0.72x)</button>
+      <button class="btn-secondary" onclick="stopSpeech()">⏹ Dừng đọc</button>
+    </div>
+    <div class="script-box" id="sampleScript">
+      "Good morning everyone. As your hotel representative, I'd like to introduce this week's excursions. First, our dolphin watching boat runs daily, though today's afternoon sailing is completely fully booked. If you prefer active trips, join our guided forest walk—we stop halfway and provide sandwiches and a drink. For cyclists, Thursday's route is entirely downhill, so there are no steep climbs. In the evening, don't miss Musical Favourites; demand is huge so book in advance, and stay afterward to chat with the cast. Finally, at Saturday's Castle Feast, you'll eat a whole chicken with your hands instead of cutlery, followed by dancing in the ballroom."
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section id="step5">
+    <span class="step-badge">Bước 5</span>
+    <h2>Tự Kiểm Tra Nhanh (Quick Self-Check)</h2>
+    <p class="desc">Thử tự trả lời 4 câu hỏi phản xạ dưới đây trước khi bấm nút xem đáp án giải thích.</p>
+    <div class="qa-item">
+      <strong>1. Cụm từ "using your hands instead of cutlery" tương ứng với phương án nào ở Câu 19–20?</strong>
+      <br><button class="btn-secondary" style="margin-top:6px; padding:4px 10px; font-size:0.82rem;" onclick="toggleAns(this)">Xem đáp án</button>
+      <div class="qa-ans">Đáp án D: "knives and forks not used" (cutlery = bộ dao, thìa, nĩa).</div>
+    </div>
+    <div class="qa-item">
+      <strong>2. Tại sao thông tin "repeat the trip free of charge" ở Câu 11 lại là bẫy đánh lạc hướng khỏi đáp án E (no charge)?</strong>
+      <br><button class="btn-secondary" style="margin-top:6px; padding:4px 10px; font-size:0.82rem;" onclick="toggleAns(this)">Xem đáp án</button>
+      <div class="qa-ans">Vì điều kiện "miễn phí" chỉ áp dụng cho chuyến đi lại nếu hôm đó không thấy cá heo. Chuyến đi chính vẫn mất phí và hôm nay đã hết chỗ (G: fully booked today).</div>
+    </div>
+    <div class="qa-item">
+      <strong>3. Từ gốc Latinh nào trong bài mang nghĩa liên quan đến ngựa?</strong>
+      <br><button class="btn-secondary" style="margin-top:6px; padding:4px 10px; font-size:0.82rem;" onclick="toggleAns(this)">Xem đáp án</button>
+      <div class="qa-ans">Gốc từ "equus" trong tính từ "equestrian" (equestrian centre = trung tâm cưỡi ngựa).</div>
+    </div>
+    <div class="qa-item">
+      <strong>4. Động từ "canter" mô tả hoạt động gì của ngựa trên bãi biển trong Câu 16?</strong>
+      <br><button class="btn-secondary" style="margin-top:6px; padding:4px 10px; font-size:0.82rem;" onclick="toggleAns(this)">Xem đáp án</button>
+      <div class="qa-ans">"Canter" nghĩa là phi nước kiệu (tốc độ chạy vừa phải, nhịp nhàng của ngựa, nhanh hơn trot nhưng chậm hơn gallop).</div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section id="step6">
+    <span class="step-badge">Bước 6</span>
+    <h2>Flashcards Core Vocabulary &amp; Bài Trắc Nghiệm Paraphrase</h2>
+    <p class="desc">Bấm vào từng thẻ để lật xem nghĩa tiếng Việt, hoặc bấm 🔊 để nghe phát âm. Sau đó làm bài trắc nghiệm phản xạ Paraphrase bên dưới.</p>
+    <div class="fc-grid" id="coreFlashcards"></div>
+
+    <h3 style="margin-top:26px; margin-bottom:10px; color:var(--primary); font-size:1.1rem;">Bài Trắc Nghiệm Phản Xạ Từ Đồng Nghĩa (Paraphrase Quiz)</h3>
+    <div id="paraphraseQuiz"></div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section id="step7">
+    <span class="step-badge">Bước 7</span>
+    <h2>Ứng Dụng Nghe – Điền Từ Vào Chỗ Trống (Interactive Listening Dictation)</h2>
+    <p class="desc">Bấm nút 🔊 ở từng câu thoại, nghe kỹ từ còn thiếu và gõ vào ô trống. Nhấn "Kiểm tra đáp án" để chấm điểm tự động.</p>
+    <div id="dictationApp"></div>
+    <div style="margin-top:12px; display:flex; gap:10px; align-items:center;">
+      <button class="btn-primary" onclick="checkDictation()">Kiểm tra đáp án</button>
+      <button class="btn-secondary" onclick="resetDictation()">Làm lại</button>
+      <span id="dictScore" style="font-weight:700; color:var(--primary);"></span>
+    </div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section id="step8">
+    <span class="step-badge">Bước 8</span>
+    <h2>Flashcards Word Family (Họ Từ) &amp; Collocations Kèm Ví Dụ Thực Tế</h2>
+    <p class="desc">12 thẻ học thuật mở rộng họ từ (Danh – Động – Tính – Trạng từ) và cụm từ cố định (Collocations) giúp bắt từ khóa khi nghe và nâng điểm Speaking/Writing. Bấm thẻ để lật.</p>
+    <div class="fc-grid" id="wordFamilyGrid"></div>
+  </section>
+
+  <!-- STEP 9 -->
+  <section id="step9">
+    <span class="step-badge">Bước 9</span>
+    <h2>Bài Tập Điền Đúng Dạng Từ (Word Formation Quiz)</h2>
+    <p class="desc">Chọn dạng từ (Word Form) chính xác nhất để hoàn thành các câu ngữ cảnh IELTS.</p>
+    <div id="wfQuizContainer"></div>
+  </section>
+
+  <!-- STEP 10 -->
+  <section id="step10">
+    <span class="step-badge">Bước 10</span>
+    <h2>Mở Rộng Phrasal Verbs &amp; Idioms (Chủ Đề Excursions &amp; Entertainment)</h2>
+    <p class="desc">6 Phrasal Verbs và 3 Idioms tự nhiên giúp nâng cao tiêu chí Lexical Resource trong IELTS Listening &amp; Speaking.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Loại</th>
+            <th>Cụm từ</th>
+            <th>Phát âm</th>
+            <th>Nghĩa tiếng Việt</th>
+            <th>Ví dụ ngữ cảnh thực tế</th>
+          </tr>
+        </thead>
+        <tbody id="idiomTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- STEP 11 -->
+  <section id="step11">
+    <span class="step-badge">Bước 11</span>
+    <h2>Luyện Đặt Câu &amp; Nói Mẫu IELTS Speaking Part 1 &amp; Part 2</h2>
+    <p class="desc">Ứng dụng trực tiếp các Phrasal Verbs và Idioms ở Bước 10 vào câu trả lời mẫu Band 7.5+. Bấm 🔊 để nghe đọc mẫu toàn bài.</p>
+
+    <div class="spk-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <h3 style="color:var(--primary); font-size:1.05rem;">Speaking Part 1: Holidays &amp; Leisure</h3>
+        <button class="btn-speak" onclick="speakText(document.getElementById('spkPart1').innerText, 0.92)">🔊 Nghe mẫu Part 1</button>
+      </div>
+      <div id="spkPart1">
+        <p><strong>Q1: Do you prefer relaxing at a hotel or going on excursions when on holiday?</strong><br>
+        "Honestly, I love a mix of both, though I usually prefer to <span class="hl">set off</span> early for guided excursions. Exploring local culture helps me <span class="hl">unwind</span> and <span class="hl">let my hair down</span> after a stressful month at work."</p>
+        <p style="margin-top:8px;"><strong>Q2: What do you usually do in the evening when traveling?</strong><br>
+        "I often <span class="hl">check out</span> live musical shows or local night markets. Because popular performances <span class="hl">sell out</span> fast, I always make sure to book tickets well in advance so I can <span class="hl">have a whale of a time</span>."</p>
+      </div>
+    </div>
+
+    <div class="spk-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <h3 style="color:var(--primary); font-size:1.05rem;">Speaking Part 2: Describe an enjoyable excursion or evening event you attended</h3>
+        <button class="btn-speak" onclick="speakText(document.getElementById('spkPart2').innerText, 0.92)">🔊 Nghe mẫu Part 2</button>
+      </div>
+      <div id="spkPart2">
+        <p>"I'd like to talk about a memorable castle feast and excursion I joined during a coastal holiday last summer. My friends and I decided to <span class="hl">sign up for</span> a full-day tour that included a downhill cycle trip and a medieval banquet in the evening. We <span class="hl">set off</span> at nine in the morning, and the scenery along the coast was breathtaking. By evening, we arrived at an ancient stone castle. The organizers really <span class="hl">pulled out all the stops</span> to create an authentic atmosphere—everyone wore historical costumes, and we ate a three-course meal with our hands instead of cutlery! After dinner, the cast members invited us to <span class="hl">join in</span> traditional dancing in the ballroom. It was an unforgettable experience that allowed all of us to completely <span class="hl">let our hair down</span>."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 12 -->
+  <section id="step12" style="background: var(--accent-bg); border-color: #99f6e4;">
+    <span class="step-badge" style="background: var(--accent);">Bước 12</span>
+    <h2>Tài Liệu Đã Đóng Gói Hoàn Chỉnh Ngoại Tuyến (.HTML)</h2>
+    <p class="desc" style="color: var(--text);">Toàn bộ 12 bước học tập, bảng từ vựng, flashcards lật 2 mặt, bài tập trắc nghiệm chấm điểm tự động và bộ phát âm giọng đọc tiếng Anh (Web Speech API) đã được tích hợp sẵn trong tệp HTML duy nhất này. Bạn có thể mở và luyện tập bất cứ lúc nào trên máy tính hoặc điện thoại mà không cần kết nối mạng.</p>
+  </section>
+
+</div>
+
+<script>
+// Speech Synthesis Helper
+function speakText(text, rate = 0.95) {
+  if (!('speechSynthesis' in window)) {
+    alert('Trình duyệt của bạn không hỗ trợ phát âm tự động.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-GB';
+  utter.rate = rate;
+  const voices = window.speechSynthesis.getVoices();
+  const enVoice = voices.find(v => v.lang.includes('en-GB')) || voices.find(v => v.lang.includes('en'));
+  if (enVoice) utter.voice = enVoice;
+  window.speechSynthesis.speak(utter);
+}
+function stopSpeech() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+// Data Step 1 & 6
+const coreVocab = [
+  { group: "1. Excursions", term: "Excursion", ipa: "/ɪkˈskɜː.ʒən/", vi: "Chuyến du ngoạn ngắn" },
+  { group: "1. Excursions", term: "Dolphin watching", ipa: "/ˈdɒl.fɪn ˈwɒtʃ.ɪŋ/", vi: "Ngắm cá heo" },
+  { group: "1. Excursions", term: "Guided forest walk", ipa: "/ˈɡaɪ.dɪd ˈfɒr.ɪst wɔːk/", vi: "Đi bộ xuyên rừng có hướng dẫn" },
+  { group: "1. Excursions", term: "Observatory trip", ipa: "/əbˈzɜː.və.tər.i trɪp/", vi: "Chuyến thăm đài thiên văn" },
+  { group: "2. Conditions", term: "Steeply", ipa: "/ˈstiːp.li/", vi: "Dốc đứng" },
+  { group: "2. Conditions", term: "Downhill", ipa: "/ˌdaʊnˈhɪl/", vi: "Xuống dốc / đổ dốc" },
+  { group: "2. Conditions", term: "Waterproof", ipa: "/ˈwɔː.tə.pruːf/", vi: "Áo mưa / đồ chống nước" },
+  { group: "2. Conditions", term: "Equestrian centre", ipa: "/ɪˈkwes.tri.ən ˈsen.tər/", vi: "Trung tâm cưỡi ngựa" },
+  { group: "3. Entertainment", term: "Three-course meal", ipa: "/ˌθriː ˈkɔːs miːl/", vi: "Bữa ăn 3 món" },
+  { group: "3. Entertainment", term: "Cast members", ipa: "/kɑːst ˈmem.bəz/", vi: "Dàn diễn viên biểu diễn" },
+  { group: "3. Entertainment", term: "Costume", ipa: "/ˈkɒs.tjuːm/", vi: "Trang phục hóa trang" },
+  { group: "3. Entertainment", term: "Medieval way", ipa: "/ˌmed.iˈiː.vəl weɪ/", vi: "Phong cách thời Trung cổ" },
+  { group: "4. Dining & Etiquette", term: "Courtyard", ipa: "/ˈkɔːt.jɑːd/", vi: "Sân trong (của lâu đài)" },
+  { group: "4. Dining & Etiquette", term: "Cutlery", ipa: "/ˈkʌt.lər.i/", vi: "Bộ dao, thìa, nĩa" },
+  { group: "4. Dining & Etiquette", term: "Ballroom", ipa: "/ˈbɔːl.ruːm/", vi: "Phòng khiêu vũ" },
+  { group: "4. Dining & Etiquette", term: "Canter", ipa: "/ˈkæn.tər/", vi: "Phi nước kiệu (ngựa)" }
+];
+
+const tbody1 = document.getElementById('coreVocabBody');
+const fcGrid = document.getElementById('coreFlashcards');
+
+coreVocab.forEach(item => {
+  tbody1.innerHTML += `
+    <tr>
+      <td>${item.group}</td>
+      <td><strong>${item.term}</strong></td>
+      <td><button class="btn-speak" onclick="speakText('${item.term.replace(/'/g, "\'")}')">🔊 Nghe</button></td>
+      <td><code>${item.ipa}</code></td>
+      <td>${item.vi}</td>
+    </tr>
+  `;
+  fcGrid.innerHTML += `
+    <div class="fc-card" onclick="this.classList.toggle('flipped')">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-term">${item.term}</div>
+          <div class="fc-ipa">${item.ipa}</div>
+          <button class="btn-speak" onclick="event.stopPropagation(); speakText('${item.term.replace(/'/g, "\'")}')">🔊 Phát âm</button>
+          <span class="fc-hint">Chạm để lật thẻ</span>
+        </div>
+        <div class="fc-back">
+          <div style="font-size:0.8rem; color:var(--accent); font-weight:700;">${item.group}</div>
+          <div style="font-size:1.1rem; font-weight:700; margin:8px 0;">${item.vi}</div>
+          <span class="fc-hint">Chạm để quay lại</span>
+        </div>
+      </div>
+    </div>
+  `;
+});
+
+function toggleAns(btn) {
+  const ans = btn.nextElementSibling;
+  ans.style.display = ans.style.display === 'block' ? 'none' : 'block';
+}
+
+// Step 6: Paraphrase Quiz
+const paraQuestions = [
+  {
+    q: "1. Trong băng nghe: 'Today's afternoon sailing has no places left.' Tương ứng với đáp án nào trên đề?",
+    opts: ["A. no charge", "B. fully booked today", "C. suitable for beginners", "D. food included"],
+    ans: 1
+  },
+  {
+    q: "2. Trong băng nghe: 'The hotel covers the entire cost for our guests.' Tương ứng với đáp án nào?",
+    opts: ["A. book in advance", "B. all downhill", "C. no charge", "D. swimming possible"],
+    ans: 2
+  },
+  {
+    q: "3. Trong băng nghe: 'You'll eat a whole chicken with your hands instead of cutlery.' Tương ứng với?",
+    opts: ["A. knives and forks not used", "B. dance after the meal", "C. meet the performers", "D. food included"],
+    ans: 0
+  },
+  {
+    q: "4. Trong băng nghe: 'Demand is huge, so don't wait until the last minute to reserve.' Tương ứng với?",
+    opts: ["A. suitable for beginners", "B. book in advance", "C. fully booked today", "D. all downhill"],
+    ans: 1
+  }
+];
+
+const pqDiv = document.getElementById('paraphraseQuiz');
+paraQuestions.forEach((item, idx) => {
+  let optsHtml = item.opts.map((o, i) => `<button class="quiz-opt" onclick="checkQuiz(this, ${i === item.ans})">${o}</button>`).join('');
+  pqDiv.innerHTML += `<div class="quiz-q"><strong>${item.q}</strong><div class="quiz-opts">${optsHtml}</div></div>`;
+});
+
+function checkQuiz(btn, isCorrect) {
+  const parent = btn.parentElement;
+  Array.from(parent.children).forEach(b => b.disabled = true);
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+}
+
+// Step 7: Dictation App
+const dictSentences = [
+  { pre: "1. Today's afternoon sailing is completely ", ans: "fully booked", post: "." },
+  { pre: "2. Join our guided forest walk—we stop halfway and provide ", ans: "sandwiches", post: " and a drink." },
+  { pre: "3. Thursday's cycle route is entirely ", ans: "downhill", post: ", so there are no steep climbs." },
+  { pre: "4. Demand for Musical Favourites is huge, so ", ans: "book in advance", post: "." },
+  { pre: "5. Stay after the show to chat with the ", ans: "cast", post: "." },
+  { pre: "6. At Saturday's Castle Feast, you'll eat with your hands instead of ", ans: "cutlery", post: "." }
+];
+
+const dictDiv = document.getElementById('dictationApp');
+dictSentences.forEach((s, i) => {
+  const fullSentence = s.pre.replace(/^\d+\.\s*/, '') + s.ans + s.post;
+  dictDiv.innerHTML += `
+    <div class="dict-row">
+      <button class="btn-speak" onclick="speakText('${fullSentence.replace(/'/g, "\'")}', 0.85)">🔊 Nghe câu ${i+1}</button>
+      <span>${s.pre}<input type="text" class="dict-input" data-ans="${s.ans}" placeholder="Điền từ...">${s.post}</span>
+    </div>
+  `;
+});
+
+function checkDictation() {
+  const inputs = document.querySelectorAll('.dict-input');
+  let score = 0;
+  inputs.forEach(inp => {
+    const userVal = inp.value.trim().toLowerCase();
+    const correctVal = inp.dataset.ans.toLowerCase();
+    inp.classList.remove('ok', 'bad');
+    if (userVal === correctVal) {
+      inp.classList.add('ok');
+      score++;
+    } else {
+      inp.classList.add('bad');
+    }
+  });
+  document.getElementById('dictScore').innerText = `Kết quả: ${score} / ${inputs.length} câu chính xác!`;
+}
+
+function resetDictation() {
+  document.querySelectorAll('.dict-input').forEach(inp => {
+    inp.value = '';
+    inp.classList.remove('ok', 'bad');
+  });
+  document.getElementById('dictScore').innerText = '';
+}
+
+// Step 8: 12 Word Family Flashcards
+const wordFamilies = [
+  { head: "Observe (v)", forms: "observation (n), observatory (n), observant (adj)", coll: "visit an observatory", ex: "We visited the observatory to watch the stars." },
+  { head: "Guide (v/n)", forms: "guidance (n), guided (adj), misguided (adj)", coll: "guided forest walk", ex: "A guided forest walk is ideal for nature lovers." },
+  { head: "Steep (adj)", forms: "steeply (adv), steepness (n), steepen (v)", coll: "climb steeply", ex: "The mountain path climbs steeply after the lake." },
+  { head: "Entertain (v)", forms: "entertainment (n), entertainer (n), entertaining (adj)", coll: "evening entertainment", ex: "The hotel offers live evening entertainment." },
+  { head: "Perform (v)", forms: "performance (n), performer (n), performing (adj)", coll: "meet the performers", ex: "Guests can meet the performers after the show." },
+  { head: "Reserve (v)", forms: "reservation (n), reserved (adj)", coll: "reserve in advance", ex: "Please reserve your seats well in advance." },
+  { head: "Historic (adj)", forms: "history (n), historical (adj), historically (adv)", coll: "historical costume", ex: "Actors wore authentic historical costumes." },
+  { head: "Equip (v)", forms: "equipment (n), equipped (adj)", coll: "safety equipment", ex: "All riding equipment is provided at the centre." },
+  { head: "Include (v)", forms: "inclusion (n), inclusive (adj), including (prep)", coll: "food included", ex: "Lunch is included in the excursion price." },
+  { head: "Depart (v)", forms: "departure (n), departed (adj)", coll: "departure time", ex: "Check the departure time at the reception desk." },
+  { head: "Recommend (v)", forms: "recommendation (n), recommended (adj)", coll: "highly recommend", ex: "I highly recommend booking the dolphin trip early." },
+  { head: "Active (adj)", forms: "act (v), activity (n), actively (adv)", coll: "outdoor activities", ex: "Guests enjoy various outdoor activities." }
+];
+
+const wfGrid = document.getElementById('wordFamilyGrid');
+wordFamilies.forEach(wf => {
+  wfGrid.innerHTML += `
+    <div class="fc-card wfam-card" onclick="this.classList.toggle('flipped')">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-term">${wf.head}</div>
+          <div style="font-size:0.85rem; color:var(--accent); margin-bottom:10px;">Collocation: <strong>${wf.coll}</strong></div>
+          <button class="btn-speak" onclick="event.stopPropagation(); speakText('${wf.head.split(' ')[0]}')">🔊 Phát âm từ gốc</button>
+          <span class="fc-hint">Chạm để xem Word Family &amp; Ví dụ</span>
+        </div>
+        <div class="fc-back wfam-back">
+          <p><strong>Họ từ:</strong> ${wf.forms}</p>
+          <p style="margin-top:6px;"><strong>Ví dụ:</strong> <em>"${wf.ex}"</em></p>
+          <button class="btn-speak" style="margin-top:8px;" onclick="event.stopPropagation(); speakText('${wf.ex.replace(/'/g, "\'")}')">🔊 Nghe ví dụ</button>
+        </div>
+      </div>
+    </div>
+  `;
+});
+
+// Step 9: Word Formation Quiz
+const wfQuizData = [
+  { q: "1. The hotel provides a wide range of evening __________ (ENTERTAIN) for all guests.", opts: ["entertain", "entertainment", "entertainingly", "entertainer"], ans: 1 },
+  { q: "2. The trail rises __________ (STEEP) for the first two kilometers before leveling off.", opts: ["steep", "steepness", "steeply", "steepen"], ans: 2 },
+  { q: "3. Audience members are invited to stay and chat with the __________ (PERFORM) after the musical.", opts: ["performers", "performance", "perform", "performing"], ans: 0 },
+  { q: "4. We went on a __________ (GUIDE) walk through the ancient woodland.", opts: ["guidance", "guide", "guided", "guiding"], ans: 2 }
+];
+
+const wfqDiv = document.getElementById('wfQuizContainer');
+wfQuizData.forEach(item => {
+  let optsHtml = item.opts.map((o, i) => `<button class="quiz-opt" onclick="checkQuiz(this, ${i === item.ans})">${o}</button>`).join('');
+  wfqDiv.innerHTML += `<div class="quiz-q"><strong>${item.q}</strong><div class="quiz-opts">${optsHtml}</div></div>`;
+});
+
+// Step 10: Phrasal Verbs & Idioms
+const idiomsData = [
+  { type: "Phrasal Verb", phrase: "Set off", ipa: "/set ɒf/", vi: "Khởi hành (chuyến đi)", ex: "We set off at 8 a.m. for the dolphin watching tour." },
+  { type: "Phrasal Verb", phrase: "Sign up for", ipa: "/saɪn ʌp fɔː/", vi: "Đăng ký tham gia", ex: "Make sure you sign up for the forest walk at reception." },
+  { type: "Phrasal Verb", phrase: "Sell out", ipa: "/sel aʊt/", vi: "Bán hết vé / hết chỗ", ex: "Tickets for Musical Favourites usually sell out quickly." },
+  { type: "Phrasal Verb", phrase: "Check out", ipa: "/tʃek aʊt/", vi: "Khám phá, xem thử", ex: "You should check out the local craft village this afternoon." },
+  { type: "Phrasal Verb", phrase: "Join in", ipa: "/dʒɔɪn ɪn/", vi: "Tham gia cùng mọi người", ex: "Everyone is welcome to join in the ballroom dancing." },
+  { type: "Phrasal Verb", phrase: "Wind down / Unwind", ipa: "/waɪnd daʊn/", vi: "Thư giãn sau căng thẳng", ex: "A gentle cycle ride is a great way to unwind." },
+  { type: "Idiom", phrase: "Let your hair down", ipa: "/let jɔː heə daʊn/", vi: "Thư giãn, vui chơi thoải mái", ex: "The Castle Feast is a chance for guests to let their hair down." },
+  { type: "Idiom", phrase: "Have a whale of a time", ipa: "/hæv ə weɪl əv ə taɪm/", vi: "Có khoảng thời gian cực kỳ vui vẻ", ex: "The kids had a whale of a time on the beach ride." },
+  { type: "Idiom", phrase: "Pull out all the stops", ipa: "/pʊl aʊt ɔːl ðə stɒps/", vi: "Dốc toàn lực để tổ chức hoành tráng", ex: "The hotel pulled out all the stops for Saturday's medieval banquet." }
+];
+
+const idiomTbody = document.getElementById('idiomTableBody');
+idiomsData.forEach(item => {
+  idiomTbody.innerHTML += `
+    <tr>
+      <td><strong>${item.type}</strong></td>
+      <td><strong>${item.phrase}</strong></td>
+      <td><button class="btn-speak" onclick="speakText('${item.phrase.replace(/'/g, "\'")}')">🔊</button> <code>${item.ipa}</code></td>
+      <td>${item.vi}</td>
+      <td><em>"${item.ex}"</em> <button class="btn-speak" onclick="speakText('${item.ex.replace(/'/g, "\'")}')">🔊</button></td>
+    </tr>
+  `;
+});
+</script>
+
+</body>
+</html>
