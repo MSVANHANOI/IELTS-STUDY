@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical English — Danh Mục Bài Học</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
+    header {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: white;
+      padding: 36px 20px;
+      text-align: center;
+    }
+    .top-nav {
+      max-width: 1000px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .back-btn {
+      color: #ccfbf1;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.12);
+      padding: 6px 14px;
+      border-radius: 99px;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.22); }
+    header h1 { font-size: 28px; margin-bottom: 8px; }
+    header p { color: #ccfbf1; font-size: 15px; max-width: 600px; margin: 0 auto; }
+    .container { max-width: 1000px; margin: 28px auto 0; padding: 0 20px; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px -5px rgba(15, 118, 110, 0.12);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+    .badge.ready { background: var(--primary-light); color: var(--primary); }
+    .badge.soon { background: #f1f5f9; color: var(--muted); }
+    .card h3 { font-size: 18px; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn.ready { background: var(--primary); color: white; }
+    .btn.ready:hover { background: #115e59; }
+    .btn.soon { background: #f1f5f9; color: #94a3b8; pointer-events: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top-nav">
+    <a href="../index.html" class="back-btn">← Trang chủ IELTS Study</a>
+  </div>
+  <h1>🩺 Medical English Directory</h1>
+  <p>Hệ thống từ vựng tiếng Anh Y khoa tương tác có phát âm chuẩn, phiên âm IPA và giải nghĩa tiếng Việt.</p>
+</header>
+
+<div class="container">
+  <div class="controls">
+    <input type="text" id="searchInput" class="search-box" placeholder="Tìm chủ đề y khoa (vd: Tim mạch, Hô hấp, Giải phẫu...)" />
+  </div>
+  <div class="grid" id="lessonGrid"></div>
+</div>
+
+<script>
+  const lessons = [
+    {
+      title: "Cardiovascular System (Hệ Tim Mạch)",
+      desc: "Từ vựng chuyên ngành tim mạch, bệnh lý và giải phẫu tim có phát âm.",
+      file: "heart-vocab.html",
+      status: "ready"
+    },
+    {
+      title: "Respiratory System (Hệ Hô Hấp)",
+      desc: "Thuật ngữ khám và chẩn đoán các bệnh lý đường hô hấp.",
+      file: "#",
+      status: "soon"
+    },
+    {
+      title: "Digestive System (Hệ Tiêu Hóa)",
+      desc: "Từ vựng giải phẫu ống tiêu hóa và triệu chứng lâm sàng.",
+      file: "#",
+      status: "soon"
+    },
+    {
+      title: "Neurology (Thần Kinh Học)",
+      desc: "Thuật ngữ hệ thần kinh trung ương, ngoại biên và khám thần kinh.",
+      file: "#",
+      status: "soon"
+    },
+    {
+      title: "Medical Abbreviations (Viết Tắt Y Khoa)",
+      desc: "Các ký hiệu viết tắt phổ biến trong hồ sơ bệnh án và đơn thuốc.",
+      file: "#",
+      status: "soon"
+    },
+    {
+      title: "Clinical Communication (Giao Tiếp Lâm Sàng)",
+      desc: "Mẫu câu hỏi bệnh sử và tư vấn bệnh nhân bằng tiếng Anh.",
+      file: "#",
+      status: "soon"
+    }
+  ];
+
+  const grid = document.getElementById("lessonGrid");
+  const searchInput = document.getElementById("searchInput");
+
+  function render(filter = "") {
+    const keyword = filter.toLowerCase().trim();
+    grid.innerHTML = "";
+    lessons
+      .filter(item => item.title.toLowerCase().includes(keyword) || item.desc.toLowerCase().includes(keyword))
+      .forEach(item => {
+        const isReady = item.status === "ready";
+        grid.innerHTML += `
+          <div class="card">
+            <div>
+              <span class="badge ${item.status}">${isReady ? "Sẵn sàng học" : "Sắp ra mắt"}</span>
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+            </div>
+            <a href="${item.file}" class="btn ${item.status}">
+              ${isReady ? "Mở bài học →" : "Đang cập nhật"}
+            </a>
+          </div>
+        `;
+      });
+  }
+
+  searchInput.addEventListener("input", e => render(e.target.value));
+  render();
+</script>
+
+</body>
+</html>
