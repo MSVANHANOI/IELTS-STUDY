@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardiology Medical Terminology - Interactive Study Hub</title>
+<style>
+  :root {
+    --primary: #b91c1c;
+    --primary-light: #fef2f2;
+    --primary-dark: #7f1d1d;
+    --secondary: #1e3a8a;
+    --secondary-light: #eff6ff;
+    --accent: #0d9488;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --error: #dc2626;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 50px;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: white;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  header p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+  }
+
+  .controls-bar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+
+  .audio-settings {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .speed-btn {
+    padding: 5px 12px;
+    border: 1px solid var(--primary);
+    background: white;
+    color: var(--primary);
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .speed-btn.active {
+    background: var(--primary);
+    color: white;
+  }
+
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px auto;
+    max-width: 1100px;
+    padding: 0 15px;
+  }
+
+  .tab-btn {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: all 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+
+  .tab-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 15px;
+  }
+
+  .tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .tab-content.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Search & Filter */
+  .search-box {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 20px;
+    display: block;
+    padding: 12px 18px;
+    border: 2px solid var(--border);
+    border-radius: 25px;
+    font-size: 1rem;
+    outline: none;
+  }
+
+  .search-box:focus {
+    border-color: var(--primary);
+  }
+
+  /* Vocabulary Grid */
+  .group-section {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+
+  .group-title {
+    color: var(--primary);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--primary-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+  }
+
+  .vocab-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: #fafafa;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .vocab-card:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    transform: translateY(-2px);
+  }
+
+  .vocab-en {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--secondary);
+  }
+
+  .vocab-ipa {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+    margin: 2px 0;
+  }
+
+  .vocab-vi {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .audio-icon {
+    background: var(--primary);
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+  }
+
+  /* Flashcards */
+  .flashcard-wrapper {
+    max-width: 520px;
+    margin: 20px auto;
+    text-align: center;
+  }
+
+  .flashcard {
+    width: 100%;
+    height: 320px;
+    perspective: 1000px;
+    cursor: pointer;
+    margin-bottom: 20px;
+  }
+
+  .flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+
+  .flashcard.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flashcard-front, .flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border: 2px solid var(--border);
+  }
+
+  .flashcard-front {
+    background: white;
+  }
+
+  .flashcard-back {
+    background: linear-gradient(135deg, var(--secondary), #1e40af);
+    color: white;
+    transform: rotateY(180deg);
+  }
+
+  .fc-svg {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 12px;
+  }
+
+  .fc-cat {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .fc-term {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .fc-ipa {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .fc-vi {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .fc-desc {
+    font-size: 0.95rem;
+    opacity: 0.92;
+    max-width: 420px;
+  }
+
+  .fc-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+  }
+
+  .btn:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-secondary {
+    background: var(--secondary);
+  }
+
+  .btn-secondary:hover {
+    background: #172554;
+  }
+
+  .btn-outline {
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    background: #f1f5f9;
+  }
+
+  /* Quiz & Exercises */
+  .quiz-box {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 750px;
+    margin: 0 auto 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .options-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .option-btn {
+    padding: 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--secondary);
+    background: var(--secondary-light);
+  }
+
+  .option-btn.correct {
+    border-color: var(--success);
+    background: #dcfce7;
+    color: #14532d;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--error);
+    background: #fee2e2;
+    color: #7f1d1d;
+  }
+
+  /* Clinical Fill-in-the-blank */
+  .cloze-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .cloze-sentence {
+    font-size: 1.02rem;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .cloze-hint {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .cloze-select {
+    padding: 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--secondary);
+    background: white;
+  }
+
+  /* Root Words Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+
+  th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: var(--secondary);
+    color: white;
+    font-weight: 600;
+  }
+
+  tr:hover {
+    background: #f8fafc;
+  }
+
+  .root-quiz-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  /* Dialogue Roleplay */
+  .dialogue-box {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+  }
+
+  .chat-bubble {
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .chat-doctor {
+    background: var(--secondary-light);
+    border-left: 4px solid var(--secondary);
+  }
+
+  .chat-patient {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+  }
+
+  .speaker-tag {
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .dialogue-input {
+    border: none;
+    border-bottom: 2px solid var(--primary);
+    background: white;
+    padding: 3px 8px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-size: 0.95rem;
+    width: 170px;
+    border-radius: 4px;
+  }
+
+  .vi-trans {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 6px;
+  }
+
+  .disclaimer {
+    margin-top: 40px;
+    padding: 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CARDIOLOGY: MEDICAL ROOT WORDS & TERMS</h1>
+  <p>Hệ thống học Thuật ngữ Tim mạch, Phát âm, Thẻ nhớ, Gốc từ & Hội thoại Lâm sàng</p>
+</header>
+
+<div class="controls-bar">
+  <div class="audio-settings">
+    <span>Tốc độ đọc (Audio Speed):</span>
+    <button class="speed-btn active" id="speed-1" onclick="setSpeed(1.0)">1.0x (Chuẩn)</button>
+    <button class="speed-btn" id="speed-07" onclick="setSpeed(0.7)">0.7x (Chậm)</button>
+  </div>
+  <button class="btn btn-outline" onclick="speakText('Cardiology medical terminology test')">🔊 Kiểm tra loa</button>
+</div>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('tab-vocab', this)">1. Bảng Từ Vựng (24 từ)</button>
+  <button class="tab-btn" onclick="switchTab('tab-flashcards', this)">2. Thẻ Nhớ (Flashcards)</button>
+  <button class="tab-btn" onclick="switchTab('tab-visual-quiz', this)">3. Nhìn Hình Đoán Từ</button>
+  <button class="tab-btn" onclick="switchTab('tab-clinical', this)">4. Điền Từ Lâm Sàng</button>
+  <button class="tab-btn" onclick="switchTab('tab-roots', this)">5. Gốc Từ Y Khoa</button>
+  <button class="tab-btn" onclick="switchTab('tab-dialogue', this)">6. Hội Thoại Bác Sĩ - Bệnh Nhân</button>
+</div>
+
+<div class="container">
+
+  <!-- TAB 1: VOCABULARY TABLE -->
+  <div id="tab-vocab" class="tab-content active">
+    <input type="text" class="search-box" id="vocab-search" placeholder="Tìm kiếm thuật ngữ tiếng Anh hoặc nghĩa tiếng Việt..." oninput="filterVocab()">
+    <div id="vocab-list-container"></div>
+  </div>
+
+  <!-- TAB 2: FLASHCARDS -->
+  <div id="tab-flashcards" class="tab-content">
+    <div class="flashcard-wrapper">
+      <p style="margin-bottom: 10px; color: var(--text-muted);">Chạm vào thẻ để lật xem nghĩa tiếng Việt & giải thích. Bấm loa để nghe phát âm.</p>
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="flashcard-inner">
+          <div class="flashcard-front">
+            <div class="fc-cat" id="fc-cat">ANATOMY & CHAMBERS</div>
+            <div class="fc-svg" id="fc-svg"></div>
+            <div class="fc-term" id="fc-term">Atrium</div>
+            <div class="fc-ipa" id="fc-ipa">/ˈeɪ.tri.əm/</div>
+            <button class="btn" onclick="event.stopPropagation(); speakCurrentCard()">🔊 Nghe phát âm</button>
+          </div>
+          <div class="flashcard-back">
+            <div class="fc-vi" id="fc-vi">Tâm nhĩ</div>
+            <div class="fc-desc" id="fc-desc">Buồng tim phía trên nhận máu từ tĩnh mạch đổ về tim.</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn btn-outline" onclick="prevCard()">⬅ Trước</button>
+        <span id="fc-counter" style="font-weight: 700;">1 / 24</span>
+        <button class="btn btn-outline" onclick="nextCard()">Sau ➡</button>
+        <button class="btn btn-secondary" onclick="shuffleCards()">🔀 Trộn thẻ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: VISUAL QUIZ -->
+  <div id="tab-visual-quiz" class="tab-content">
+    <div class="quiz-box">
+      <div class="quiz-header">
+        <span style="font-weight: 700; color: var(--secondary);">Trắc nghiệm: Nhìn biểu tượng & mô tả đoán thuật ngữ</span>
+        <span id="vq-score" style="font-weight: 700; color: var(--primary);">Điểm: 0 / 0</span>
+      </div>
+      <div style="text-align: center; padding: 15px 0;">
+        <div id="vq-svg" style="width: 90px; height: 90px; margin: 0 auto 12px;"></div>
+        <div id="vq-prompt" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 6px;"></div>
+        <div id="vq-sub" style="font-size: 0.92rem; color: var(--text-muted);"></div>
+      </div>
+      <div class="options-grid" id="vq-options"></div>
+      <div style="text-align: center; margin-top: 20px;">
+        <button class="btn btn-secondary" id="vq-next-btn" onclick="nextVisualQuiz()" style="display:none;">Câu tiếp theo ➡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: CLINICAL FILL-IN-THE-BLANK -->
+  <div id="tab-clinical" class="tab-content">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+      <h3>Bài tập điền từ theo ngữ cảnh lâm sàng (24 câu)</h3>
+      <div>
+        <button class="btn" onclick="checkClinical()">✔ Kiểm tra đáp án</button>
+        <button class="btn btn-outline" onclick="resetClinical()">↺ Làm lại</button>
+      </div>
+    </div>
+    <div id="clinical-score-banner" style="display:none; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-weight: 700;"></div>
+    <div id="clinical-container"></div>
+  </div>
+
+  <!-- TAB 5: MEDICAL ROOT WORDS -->
+  <div id="tab-roots" class="tab-content">
+    <div class="group-section">
+      <div class="group-title">1. Bảng giải mã Tiền tố, Gốc từ & Hậu tố Y khoa</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Thành phần</th>
+            <th>Loại</th>
+            <th>Ý nghĩa gốc</th>
+            <th>Ví dụ đã học & Mở rộng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Cardi / Cardio-</strong></td><td>Gốc từ</td><td>Tim (Heart)</td><td>Myocardium, Cardiology (Tim mạch học), Cardiomegaly (Tim to)</td></tr>
+          <tr><td><strong>Myo-</strong></td><td>Gốc từ</td><td>Cơ (Muscle)</td><td>Myocardium (Cơ tim), Myopathy (Bệnh lý cơ)</td></tr>
+          <tr><td><strong>Angi / Angio-</strong></td><td>Gốc từ</td><td>Mạch máu (Blood vessel)</td><td>Angiography (Chụp mạch), Angioplasty (Tạo hình mạch)</td></tr>
+          <tr><td><strong>Athero-</strong></td><td>Gốc từ</td><td>Mảng bám chất béo</td><td>Atherosclerosis (Xơ vữa động mạch), Atheroma</td></tr>
+          <tr><td><strong>Peri-</strong></td><td>Tiền tố</td><td>Xung quanh, bao bọc</td><td>Pericardium (Màng ngoài tim), Perinatal (Chu sinh)</td></tr>
+          <tr><td><strong>Endo-</strong></td><td>Tiền tố</td><td>Bên trong, lớp lót</td><td>Endocardium (Nội tâm mạc), Endoscopy (Nội soi)</td></tr>
+          <tr><td><strong>Tachy-</strong></td><td>Tiền tố</td><td>Nhanh (Fast)</td><td>Tachycardia (Nhịp nhanh), Tachypnea (Thở nhanh)</td></tr>
+          <tr><td><strong>Brady-</strong></td><td>Tiền tố</td><td>Chậm (Slow)</td><td>Bradycardia (Nhịp chậm), Bradypnea (Thở chậm)</td></tr>
+          <tr><td><strong>Hyper-</strong></td><td>Tiền tố</td><td>Cao, quá mức (High)</td><td>Hypertension (Tăng huyết áp), Hyperglycemia (Tăng đường huyết)</td></tr>
+          <tr><td><strong>Hypo-</strong></td><td>Tiền tố</td><td>Thấp, thiếu hụt (Low)</td><td>Hypotension (Hạ huyết áp), Hypothermia (Hạ thân nhiệt)</td></tr>
+          <tr><td><strong>A- / Ar-</strong></td><td>Tiền tố</td><td>Không có, bất thường</td><td>Arrhythmia (Rối loạn nhịp tim), Apnea (Ngừng thở)</td></tr>
+          <tr><td><strong>-gram</strong></td><td>Hậu tố</td><td>Bản ghi lại, biểu đồ</td><td>Electrocardiogram (Điện tâm đồ), Mammogram (Chụp nhũ ảnh)</td></tr>
+          <tr><td><strong>-graphy</strong></td><td>Hậu tố</td><td>Kỹ thuật ghi hình/chụp</td><td>Angiography (Chụp mạch), Sonography (Siêu âm)</td></tr>
+          <tr><td><strong>-sclerosis</strong></td><td>Hậu tố</td><td>Sự xơ cứng, dày lên</td><td>Atherosclerosis (Xơ vữa động mạch), Arteriosclerosis</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="group-section">
+      <div class="group-title">2. Thực hành ghép gốc từ suy luận nghĩa từ mới (10 câu)</div>
+      <div id="root-quiz-container"></div>
+    </div>
+  </div>
+
+  <!-- TAB 6: DOCTOR-PATIENT DIALOGUE -->
+  <div id="tab-dialogue" class="tab-content">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+      <h3>Luyện nghe & Đóng vai Hội thoại Lâm sàng</h3>
+      <div>
+        <button class="btn" onclick="checkDialogue()">✔ Kiểm tra điền từ</button>
+        <button class="btn btn-outline" onclick="toggleDialogueHints()">👁 Hiện/Ẩn gợi ý tiếng Việt</button>
+      </div>
+    </div>
+
+    <div class="dialogue-box">
+      <h4 style="color: var(--primary); margin-bottom: 14px;">Tình huống 1: Khám cấp cứu vì đau ngực và hồi hộp</h4>
+      <div id="dialogue-1"></div>
+    </div>
+
+    <div class="dialogue-box">
+      <h4 style="color: var(--primary); margin-bottom: 14px;">Tình huống 2: Tư vấn kết quả xét nghiệm và hướng điều trị</h4>
+      <div id="dialogue-2"></div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
+  </div>
+
+</div>
+
+<script>
+// 1. MASTER VOCABULARY DATA (24 TERMS)
+const vocabData = [
+  // Group 1: Anatomy & Chambers
+  { id: 1, group: "ANATOMY & CHAMBERS", en: "Atrium", ipa: "/ˈeɪ.tri.əm/", vi: "Tâm nhĩ", desc: "Buồng tim phía trên nhận máu từ tĩnh mạch đổ về tim.", svgType: "heart", cloze: "Blood enters the upper chamber of the heart called the ________ before moving to the lower chamber." },
+  { id: 2, group: "ANATOMY & CHAMBERS", en: "Ventricle", ipa: "/ˈven.trɪ.kəl/", vi: "Tâm thất", desc: "Buồng tim phía dưới có thành cơ dày, bơm máu ra khỏi tim.", svgType: "heart", cloze: "The left ________ pumps oxygenated blood out to the entire body." },
+  { id: 3, group: "ANATOMY & CHAMBERS", en: "Aorta", ipa: "/eɪˈɔːr.tə/", vi: "Động mạch chủ", desc: "Động mạch lớn nhất cơ thể dẫn máu giàu oxy từ tâm thất trái đi nuôi cơ thể.", svgType: "vessel", cloze: "The ________ is the largest artery in the human body, carrying blood from the heart." },
+
+  // Group 2: Heart Layers
+  { id: 4, group: "HEART LAYERS", en: "Myocardium", ipa: "/ˌmaɪ.oʊˈkɑːr.di.əm/", vi: "Cơ tim", desc: "Lớp cơ dày ở giữa thành tim chịu trách nhiệm co bóp bơm máu.", svgType: "layers", cloze: "The ________ is the thick muscular middle layer of the heart wall responsible for pumping." },
+  { id: 5, group: "HEART LAYERS", en: "Pericardium", ipa: "/ˌper.ɪˈkɑːr.di.əm/", vi: "Màng ngoài tim", desc: "Túi màng kép bao bọc và bảo vệ tim ở bên ngoài.", svgType: "layers", cloze: "The ________ is a protective double-walled sac surrounding the outside of the heart." },
+  { id: 6, group: "HEART LAYERS", en: "Endocardium", ipa: "/ˌen.doʊˈkɑːr.di.əm/", vi: "Nội tâm mạc", desc: "Lớp màng mỏng trơn láng lót mặt trong các buồng tim và van tim.", svgType: "layers", cloze: "The ________ is the smooth inner membrane lining the chambers of the heart." },
+
+  // Group 3: Blood Vessels
+  { id: 7, group: "BLOOD VESSELS", en: "Artery", ipa: "/ˈɑːr.tə.ri/", vi: "Động mạch", desc: "Mạch máu dẫn máu từ tim đi đến các cơ quan trong cơ thể.", svgType: "vessel", cloze: "An ________ carries oxygen-rich blood away from the heart under high pressure." },
+  { id: 8, group: "BLOOD VESSELS", en: "Vein", ipa: "/veɪn/", vi: "Tĩnh mạch", desc: "Mạch máu dẫn máu từ các cơ quan trở về tim.", svgType: "vessel", cloze: "A ________ returns deoxygenated blood from the body back toward the heart." },
+  { id: 9, group: "BLOOD VESSELS", en: "Coronary", ipa: "/ˈkɔːr.ə.ner.i/", vi: "Động mạch vành", desc: "Hệ thống mạch máu bao quanh và cung cấp máu nuôi dưỡng chính cơ tim.", svgType: "vessel", cloze: "Blockage of a ________ artery reduces blood flow to the heart muscle itself." },
+
+  // Group 4: Heart Rate & Rhythm
+  { id: 10, group: "HEART RATE & RHYTHM", en: "Arrhythmia", ipa: "/əˈrɪð.mi.ə/", vi: "Rối loạn nhịp tim", desc: "Tình trạng nhịp tim đập không đều, quá nhanh hoặc quá chậm.", svgType: "rhythm", cloze: "An irregular heartbeat pattern on the monitor indicates a cardiac ________." },
+  { id: 11, group: "HEART RATE & RHYTHM", en: "Tachycardia", ipa: "/ˌtæk.ɪˈkɑːr.di.ə/", vi: "Nhịp nhanh", desc: "Tình trạng nhịp tim đập nhanh bất thường (trên 100 lần/phút ở người lớn).", svgType: "rhythm", cloze: "A resting heart rate of 130 beats per minute is diagnosed as ________." },
+  { id: 12, group: "HEART RATE & RHYTHM", en: "Bradycardia", ipa: "/ˌbræd.ɪˈkɑːr.di.ə/", vi: "Nhịp chậm", desc: "Tình trạng nhịp tim đập chậm bất thường (dưới 60 lần/phút ở người lớn).", svgType: "rhythm", cloze: "An abnormally slow resting heart rate below 60 bpm is called ________." },
+
+  // Group 5: Diagnostic Tests
+  { id: 13, group: "DIAGNOSTIC TESTS", en: "Electrocardiogram", ipa: "/ɪˌlek.troʊˈkɑːr.di.oʊ.ɡræm/", vi: "Điện tâm đồ (ECG)", desc: "Xét nghiệm ghi lại hoạt động điện học của tim thông qua các điện cực trên da.", svgType: "test", cloze: "The nurse recorded an ________ (ECG) to check the electrical signals of the patient's heart." },
+  { id: 14, group: "DIAGNOSTIC TESTS", en: "Echocardiogram", ipa: "/ˌek.oʊˈkɑːr.di.oʊ.ɡræm/", vi: "Siêu âm tim (Echo)", desc: "Kỹ thuật dùng sóng siêu âm để tạo hình ảnh chuyển động của tim và van tim.", svgType: "test", cloze: "An ________ uses ultrasound waves to visualize heart valves and pumping function." },
+  { id: 15, group: "DIAGNOSTIC TESTS", en: "Angiography", ipa: "/ˌæn.dʒiˈɑːɡ.rə.fi/", vi: "Chụp mạch máu", desc: "Kỹ thuật chụp X-quang có bơm thuốc cản quang để quan sát lòng mạch máu.", svgType: "test", cloze: "Doctors performed coronary ________ with contrast dye to locate the exact arterial blockage." },
+
+  // Group 6: Major Conditions
+  { id: 16, group: "MAJOR CONDITIONS", en: "Myocardial infarction", ipa: "/ˌmaɪ.oʊˈkɑːr.di.əl ɪnˈfɑːrk.ʃən/", vi: "Nhồi máu cơ tim", desc: "Tình trạng hoại tử một vùng cơ tim do tắc nghẽn đột ngột dòng máu nuôi tim.", svgType: "condition", cloze: "Complete blockage of a coronary vessel caused an acute ________ (heart attack)." },
+  { id: 17, group: "MAJOR CONDITIONS", en: "Heart failure", ipa: "/ˈhɑːrt ˌfeɪl.jər/", vi: "Suy tim", desc: "Tình trạng tim suy yếu không đủ khả năng bơm máu đáp ứng nhu cầu của cơ thể.", svgType: "condition", cloze: "Chronic ________ occurs when the heart muscle becomes too weak to pump blood effectively." },
+  { id: 18, group: "MAJOR CONDITIONS", en: "Atherosclerosis", ipa: "/ˌæθ.ə.roʊ.skləˈroʊ.sɪs/", vi: "Xơ vữa động mạch", desc: "Sự tích tụ mảng bám cholesterol và chất béo làm hẹp và cứng thành động mạch.", svgType: "condition", cloze: "High cholesterol leads to ________, where fatty plaques narrow the arterial walls." },
+
+  // Group 7: Key Symptoms
+  { id: 19, group: "KEY SYMPTOMS", en: "Angina pectoris", ipa: "/ænˈdʒaɪ.nə ˈpek.tə.rɪs/", vi: "Đau thắt ngực", desc: "Cơn đau tức hoặc bóp nghẹt vùng ngực do cơ tim thiếu máu cục bộ.", svgType: "symptom", cloze: "The patient experienced severe chest pain known as ________ when climbing stairs." },
+  { id: 20, group: "KEY SYMPTOMS", en: "Palpitations", ipa: "/ˌpæl.pɪˈteɪ.ʃənz/", vi: "Hồi hộp trống ngực", desc: "Cảm giác tim đập nhanh, mạnh, hụt nhịp hoặc rung lên trong lồng ngực.", svgType: "symptom", cloze: "After drinking strong coffee, she felt fluttering ________ in her chest." },
+  { id: 21, group: "KEY SYMPTOMS", en: "Syncope", ipa: "/ˈsɪŋ.kə.pi/", vi: "Ngất", desc: "Tình trạng mất ý thức tạm thời do giảm lưu lượng máu lên não đột ngột.", svgType: "symptom", cloze: "A sudden drop in blood flow to the brain caused the patient to suffer ________ (fainting)." },
+
+  // Group 8: Blood Pressure
+  { id: 22, group: "BLOOD PRESSURE", en: "Hypertension", ipa: "/ˌhaɪ.pərˈten.ʃən/", vi: "Tăng huyết áp", desc: "Tình trạng áp lực máu tác động lên thành động mạch cao hơn mức bình thường.", svgType: "bp", cloze: "A persistent blood pressure reading of 160/100 mmHg is classified as ________." },
+  { id: 23, group: "BLOOD PRESSURE", en: "Hypotension", ipa: "/ˌhaɪ.poʊˈten.ʃən/", vi: "Hạ huyết áp", desc: "Tình trạng huyết áp giảm xuống thấp bất thường gây chóng mặt hoặc ngất.", svgType: "bp", cloze: "Excessive medication lowered his blood pressure to 80/50 mmHg, causing ________." },
+  { id: 24, group: "BLOOD PRESSURE", en: "Systolic / Diastolic", ipa: "/sɪˈstɑː.lɪk/ /ˌdaɪ.əˈstɑː.lɪk/", vi: "Tâm thu / Tâm trương", desc: "Hai chỉ số huyết áp: khi tim co bóp đẩy máu (tâm thu) và khi tim giãn nghỉ (tâm trương).", svgType: "bp", cloze: "In a blood pressure reading of 120/80, 120 is the ________ pressure and 80 is the ________ pressure." }
+];
+
+// SVG Illustrations Generator
+function getSvgIcon(type) {
+  const icons = {
+    heart: `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 85 C20 65, 10 40, 28 24 C38 15, 48 22, 50 30 C52 22, 62 15, 72 24 C90 40, 80 65, 50 85 Z" fill="#ef4444" stroke="#991b1b" stroke-width="3"/><line x1="50" y1="30" x2="50" y2="82" stroke="#fee2e2" stroke-width="2"/><line x1="25" y1="50" x2="75" y2="50" stroke="#fee2e2" stroke-width="2"/></svg>`,
+    layers: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="40" fill="#fecaca" stroke="#991b1b" stroke-width="3"/><circle cx="50" cy="50" r="28" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="#fee2e2"/></svg>`,
+    vessel: `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M25 15 L25 85 M45 15 L45 45 L75 75 M45 60 L60 85" stroke="#dc2626" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M75 15 L75 50" stroke="#2563eb" stroke-width="8" stroke-linecap="round" fill="none"/></svg>`,
+    rhythm: `<svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="10" y="20" width="80" height="60" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/><polyline points="15,50 30,50 38,30 46,72 54,25 62,55 85,55" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linejoin="round"/></svg>`,
+    test: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="40" r="22" fill="#eff6ff" stroke="#1d4ed8" stroke-width="4"/><path d="M35 60 C35 85, 65 85, 65 60" fill="none" stroke="#1d4ed8" stroke-width="4"/><circle cx="50" cy="40" r="8" fill="#3b82f6"/></svg>`,
+    condition: `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 85 C20 65, 10 40, 28 24 C38 15, 48 22, 50 30 C52 22, 62 15, 72 24 C90 40, 80 65, 50 85 Z" fill="#fca5a5" stroke="#991b1b" stroke-width="3"/><polygon points="52,32 40,52 50,52 45,72 62,48 51,48" fill="#eab308" stroke="#854d0e" stroke-width="1.5"/></svg>`,
+    symptom: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="30" r="14" fill="#fed7aa" stroke="#c2410c" stroke-width="3"/><path d="M25 85 C25 58, 75 58, 75 85" fill="#fdba74" stroke="#c2410c" stroke-width="3"/><path d="M42 62 L58 76 M58 62 L42 76" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/></svg>`,
+    bp: `<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="42" r="26" fill="#f1f5f9" stroke="#334155" stroke-width="4"/><line x1="50" y1="42" x2="64" y2="28" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="42" r="4" fill="#334155"/><path d="M50 68 L50 86 L72 86" fill="none" stroke="#334155" stroke-width="4"/></svg>`
+  };
+  return icons[type] || icons.heart;
+}
+
+// Speech Synthesis Engine
+let currentSpeed = 1.0;
+
+function setSpeed(speed) {
+  currentSpeed = speed;
+  document.getElementById('speed-1').classList.toggle('active', speed === 1.0);
+  document.getElementById('speed-07').classList.toggle('active', speed === 0.7);
+}
+
+function speakText(text) {
+  if (!('speechSynthesis' in window)) {
+    alert("Trình duyệt của bạn không hỗ trợ phát âm tự động.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const cleanText = text.replace(/\//g, ' or ');
+  const utterance = new SpeechSynthesisUtterance(cleanText);
+  utterance.lang = 'en-US';
+  utterance.rate = currentSpeed;
+  window.speechSynthesis.speak(utterance);
+}
+
+// Navigation Tabs
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+// 1. RENDER VOCABULARY LIST
+function renderVocabList(filter = '') {
+  const container = document.getElementById('vocab-list-container');
+  container.innerHTML = '';
+  const groups = [...new Set(vocabData.map(item => item.group))];
+  const q = filter.toLowerCase().trim();
+
+  groups.forEach(group => {
+    const items = vocabData.filter(item =>
+      item.group === group &&
+      (item.en.toLowerCase().includes(q) || item.vi.toLowerCase().includes(q))
+    );
+    if (items.length === 0) return;
+
+    const section = document.createElement('div');
+    section.className = 'group-section';
+    section.innerHTML = `<div class="group-title">❤️ ${group}</div>`;
+
+    const grid = document.createElement('div');
+    grid.className = 'vocab-grid';
+
+    items.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'vocab-card';
+      card.onclick = () => speakText(item.en);
+      card.innerHTML = `
+        <div>
+          <div class="vocab-en">${item.en}</div>
+          <div class="vocab-ipa">${item.ipa}</div>
+          <div class="vocab-vi">${item.vi}</div>
+        </div>
+        <div class="audio-icon" title="Bấm để nghe">🔊</div>
+      `;
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    container.appendChild(section);
+  });
+}
+
+function filterVocab() {
+  const val = document.getElementById('vocab-search').value;
+  renderVocabList(val);
+}
+
+// 2. FLASHCARDS LOGIC
+let fcList = [...vocabData];
+let fcIndex = 0;
+
+function updateFlashcard() {
+  const cardEl = document.getElementById('flashcard');
+  cardEl.classList.remove('flipped');
+  const item = fcList[fcIndex];
+  document.getElementById('fc-cat').textContent = item.group;
+  document.getElementById('fc-svg').innerHTML = getSvgIcon(item.svgType);
+  document.getElementById('fc-term').textContent = item.en;
+  document.getElementById('fc-ipa').textContent = item.ipa;
+  document.getElementById('fc-vi').textContent = item.vi;
+  document.getElementById('fc-desc').textContent = item.desc;
+  document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${fcList.length}`;
+}
+
+function flipCard() {
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+
+function speakCurrentCard() {
+  speakText(fcList[fcIndex].en);
+}
+
+function nextCard() {
+  fcIndex = (fcIndex + 1) % fcList.length;
+  updateFlashcard();
+}
+
+function prevCard() {
+  fcIndex = (fcIndex - 1 + fcList.length) % fcList.length;
+  updateFlashcard();
+}
+
+function shuffleCards() {
+  fcList.sort(() => Math.random() - 0.5);
+  fcIndex = 0;
+  updateFlashcard();
+}
+
+// 3. VISUAL QUIZ LOGIC
+let vqScore = 0;
+let vqTotal = 0;
+let currentVqItem = null;
+
+function nextVisualQuiz() {
+  document.getElementById('vq-next-btn').style.display = 'none';
+  currentVqItem = vocabData[Math.floor(Math.random() * vocabData.length)];
+  document.getElementById('vq-svg').innerHTML = getSvgIcon(currentVqItem.svgType);
+  document.getElementById('vq-prompt').textContent = `Nghĩa tiếng Việt: "${currentVqItem.vi}"`;
+  document.getElementById('vq-sub').textContent = currentVqItem.desc;
+
+  // Generate 4 options
+  let distractors = vocabData.filter(i => i.id !== currentVqItem.id).sort(() => Math.random() - 0.5).slice(0, 3);
+  let options = [currentVqItem, ...distractors].sort(() => Math.random() - 0.5);
+
+  const optContainer = document.getElementById('vq-options');
+  optContainer.innerHTML = '';
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = `${opt.en} ${opt.ipa}`;
+    btn.onclick = () => handleVqAnswer(btn, opt.id === currentVqItem.id, opt.en);
+    optContainer.appendChild(btn);
+  });
+}
+
+function handleVqAnswer(btn, isCorrect, word) {
+  speakText(word);
+  const allBtns = document.querySelectorAll('#vq-options .option-btn');
+  allBtns.forEach(b => b.disabled = true);
+  vqTotal++;
+  if (isCorrect) {
+    btn.classList.add('correct');
+    vqScore++;
+  } else {
+    btn.classList.add('wrong');
+    allBtns.forEach(b => {
+      if (b.textContent.startsWith(currentVqItem.en)) b.classList.add('correct');
+    });
+  }
+  document.getElementById('vq-score').textContent = `Điểm: ${vqScore} / ${vqTotal}`;
+  document.getElementById('vq-next-btn').style.display = 'inline-block';
+}
+
+// 4. CLINICAL FILL-IN-THE-BLANK LOGIC
+function renderClinical() {
+  const container = document.getElementById('clinical-container');
+  container.innerHTML = '';
+  const allTerms = vocabData.map(i => i.en).sort();
+
+  vocabData.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'cloze-item';
+    let optionsHtml = `<option value="">-- Chọn thuật ngữ phù hợp --</option>`;
+    allTerms.forEach(t => {
+      optionsHtml += `<option value="${t}">${t}</option>`;
+    });
+
+    div.innerHTML = `
+      <div class="cloze-sentence"><strong>Câu ${idx + 1}:</strong> ${item.cloze}</div>
+      <div class="cloze-hint">Gợi ý nghĩa: ${item.vi}</div>
+      <select class="cloze-select" id="cloze-sel-${item.id}">${optionsHtml}</select>
+      <span id="cloze-res-${item.id}" style="margin-left: 10px; font-weight: 700;"></span>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function checkClinical() {
+  let correctCount = 0;
+  vocabData.forEach(item => {
+    const sel = document.getElementById(`cloze-sel-${item.id}`);
+    const res = document.getElementById(`cloze-res-${item.id}`);
+    if (sel.value === item.en) {
+      correctCount++;
+      sel.style.borderColor = 'var(--success)';
+      res.style.color = 'var(--success)';
+      res.textContent = '✔ Chính xác!';
+    } else {
+      sel.style.borderColor = 'var(--error)';
+      res.style.color = 'var(--error)';
+      res.textContent = `✘ Đáp án: ${item.en}`;
+    }
+  });
+  const banner = document.getElementById('clinical-score-banner');
+  banner.style.display = 'block';
+  banner.style.background = correctCount >= 18 ? '#dcfce7' : '#fef3c7';
+  banner.style.color = correctCount >= 18 ? '#14532d' : '#78350f';
+  banner.textContent = `Kết quả bài tập lâm sàng: Bạn trả lời đúng ${correctCount} / ${vocabData.length} câu!`;
+}
+
+function resetClinical() {
+  document.getElementById('clinical-score-banner').style.display = 'none';
+  renderClinical();
+}
+
+// 5. MEDICAL ROOT WORDS QUIZ
+const rootQuestions = [
+  { term: "Pericarditis", parts: "Peri- (xung quanh) + cardi (tim) + -itis (viêm)", q: "Thuật ngữ 'Pericarditis' có nghĩa là gì?", opts: ["Viêm màng ngoài tim", "Nhịp tim chậm", "Chụp động mạch vành", "Suy tim cấp"], ans: 0 },
+  { term: "Cardiomegaly", parts: "Cardio- (tim) + -megaly (to, phì đại)", q: "Thuật ngữ 'Cardiomegaly' chỉ tình trạng nào?", opts: ["Đau thắt ngực", "Tim to / Phì đại tim", "Hạ huyết áp", "Viêm nội tâm mạc"], ans: 1 },
+  { term: "Bradykinesia", parts: "Brady- (chậm) + kinesia (vận động)", q: "Dựa vào tiền tố 'Brady-', 'Bradykinesia' nghĩa là gì?", opts: ["Vận động chậm chạp", "Thở nhanh", "Mạch máu xơ cứng", "Nhồi máu cơ tim"], ans: 0 },
+  { term: "Angioplasty", parts: "Angio- (mạch máu) + -plasty (tạo hình, phẫu thuật sửa chữa)", q: "Thủ thuật 'Angioplasty' là gì?", opts: ["Đo điện tâm đồ", "Phẫu thuật tạo hình / nong mạch máu", "Siêu âm buồng tim", "Viêm cơ tim"], ans: 1 },
+  { term: "Hyperglycemia", parts: "Hyper- (cao, quá mức) + glyc (đường) + -emia (trong máu)", q: "Dựa vào tiền tố 'Hyper-', 'Hyperglycemia' nghĩa là gì?", opts: ["Hạ đường huyết", "Tăng đường huyết", "Tăng huyết áp", "Rối loạn nhịp tim"], ans: 1 },
+  { term: "Endoscopy", parts: "Endo- (bên trong) + -scopy (quan sát, soi)", q: "Dựa vào tiền tố 'Endo-', 'Endoscopy' nghĩa là gì?", opts: ["Kỹ thuật nội soi bên trong cơ thể", "Màng bao ngoài tim", "Xơ vữa động mạch", "Ngất xỉu đột ngột"], ans: 0 },
+  { term: "Myopathy", parts: "Myo- (cơ) + -pathy (bệnh lý)", q: "Thuật ngữ 'Myopathy' có nghĩa là gì?", opts: ["Bệnh lý về cơ", "Bệnh lý về tĩnh mạch", "Tăng áp lực tâm thu", "Siêu âm tim"], ans: 0 },
+  { term: "Tachypnea", parts: "Tachy- (nhanh) + -pnea (hô hấp, thở)", q: "Dựa vào tiền tố 'Tachy-', 'Tachypnea' nghĩa là gì?", opts: ["Ngừng thở khi ngủ", "Thở nhanh nông", "Nhịp tim chậm", "Hồi hộp trống ngực"], ans: 1 },
+  { term: "Hypothermia", parts: "Hypo- (thấp, giảm) + thermia (nhiệt độ)", q: "Dựa vào tiền tố 'Hypo-', 'Hypothermia' nghĩa là gì?", opts: ["Sốt cao", "Hạ thân nhiệt", "Hạ huyết áp", "Thiếu máu cơ tim"], ans: 1 },
+  { term: "Arteriosclerosis", parts: "Arterio- (động mạch) + -sclerosis (sự xơ cứng)", q: "Thuật ngữ 'Arteriosclerosis' nghĩa là gì?", opts: ["Xơ cứng thành động mạch", "Giãn tĩnh mạch", "Viêm màng ngoài tim", "Đo huyết áp tâm trương"], ans: 0 }
+];
+
+function renderRootQuiz() {
+  const container = document.getElementById('root-quiz-container');
+  container.innerHTML = '';
+  rootQuestions.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'root-quiz-card';
+    let btnsHtml = item.opts.map((opt, oIdx) =>
+      `<button class="option-btn" style="padding: 10px;" onclick="checkRootAns(this, ${idx}, ${oIdx})">${opt}</button>`
+    ).join('');
+
+    card.innerHTML = `
+      <div style="font-weight: 700; color: var(--secondary); margin-bottom: 4px;">Câu ${idx + 1}: ${item.q}</div>
+      <div style="font-size: 0.88rem; color: var(--accent); margin-bottom: 10px;">Gợi ý chiết tự: ${item.parts}</div>
+      <div class="options-grid" id="rq-opts-${idx}">${btnsHtml}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function checkRootAns(btn, qIdx, oIdx) {
+  const item = rootQuestions[qIdx];
+  const parent = document.getElementById(`rq-opts-${qIdx}`);
+  const allBtns = parent.querySelectorAll('button');
+  allBtns.forEach(b => b.disabled = true);
+  if (oIdx === item.ans) {
+    btn.classList.add('correct');
+  } else {
+    btn.classList.add('wrong');
+    allBtns[item.ans].classList.add('correct');
+  }
+}
+
+// 6. DIALOGUE ROLEPLAY LOGIC
+const dialoguesData = {
+  d1: [
+    { speaker: "Doctor", full: "Good morning, Mr. Nam. What brings you to the cardiology clinic today?", html: "Good morning, Mr. Nam. What brings you to the cardiology clinic today?", vi: "Chào buổi sáng, anh Nam. Hôm nay có vấn đề gì khiến anh đến phòng khám tim mạch vậy?" },
+    { speaker: "Patient", full: "Doctor, I’ve been having episodes of angina pectoris when I climb the stairs. Yesterday, I also felt strong palpitations and almost had syncope.", html: "Doctor, I’ve been having episodes of <input class='dialogue-input' data-ans='angina pectoris' placeholder='đau thắt ngực'> when I climb the stairs. Yesterday, I also felt strong <input class='dialogue-input' data-ans='palpitations' placeholder='hồi hộp trống ngực'> and almost had <input class='dialogue-input' data-ans='syncope' placeholder='ngất'>.", vi: "Thưa bác sĩ, tôi bị những cơn đau thắt ngực khi leo cầu thang. Hôm qua tôi cũng cảm thấy hồi hộp trống ngực dữ dội và suýt thì ngất xỉu." },
+    { speaker: "Doctor", full: "Let’s check your vitals first. Your blood pressure is 155/95 mmHg. Both your systolic and diastolic numbers are elevated, which indicates hypertension.", html: "Let’s check your vitals first. Your blood pressure is 155/95 mmHg. Both your <input class='dialogue-input' data-ans='systolic' placeholder='tâm thu'> and <input class='dialogue-input' data-ans='diastolic' placeholder='tâm trương'> numbers are elevated, which indicates <input class='dialogue-input' data-ans='hypertension' placeholder='tăng huyết áp'>.", vi: "Hãy kiểm tra chỉ số sinh tồn của anh trước nhé. Huyết áp của anh là 155/95 mmHg. Cả chỉ số tâm thu và tâm trương đều cao, điều này cho thấy tình trạng tăng huyết áp." },
+    { speaker: "Doctor", full: "Your pulse is 115 beats per minute, so you have tachycardia. I want to rule out any arrhythmia, so the nurse will perform an electrocardiogram right away.", html: "Your pulse is 115 beats per minute, so you have <input class='dialogue-input' data-ans='tachycardia' placeholder='nhịp nhanh'>. I want to rule out any <input class='dialogue-input' data-ans='arrhythmia' placeholder='rối loạn nhịp tim'>, so the nurse will perform an <input class='dialogue-input' data-ans='electrocardiogram' placeholder='điện tâm đồ'> right away.", vi: "Mạch của anh là 115 nhịp/phút, nghĩa là anh đang bị nhịp nhanh. Tôi muốn loại trừ khả năng rối loạn nhịp tim, nên điều dưỡng sẽ đo điện tâm đồ cho anh ngay bây giờ." }
+  ],
+  d2: [
+    { speaker: "Doctor", full: "Your ECG and echocardiogram show that the myocardium is still pumping well—there are no signs of heart failure, and your pericardium and endocardium look normal.", html: "Your ECG and <input class='dialogue-input' data-ans='echocardiogram' placeholder='siêu âm tim'> show that the <input class='dialogue-input' data-ans='myocardium' placeholder='cơ tim'> is still pumping well—there are no signs of <input class='dialogue-input' data-ans='heart failure' placeholder='suy tim'>, and your <input class='dialogue-input' data-ans='pericardium' placeholder='màng ngoài tim'> and <input class='dialogue-input' data-ans='endocardium' placeholder='nội tâm mạc'> look normal.", vi: "Kết quả điện tâm đồ và siêu âm tim cho thấy cơ tim của anh vẫn co bóp tốt—không có dấu hiệu suy tim, màng ngoài tim và nội tâm mạc đều bình thường." },
+    { speaker: "Doctor", full: "Because of your high cholesterol, we suspect atherosclerosis—plaque buildup narrowing your coronary arteries.", html: "Because of your high cholesterol, we suspect <input class='dialogue-input' data-ans='atherosclerosis' placeholder='xơ vữa động mạch'>—plaque buildup narrowing your <input class='dialogue-input' data-ans='coronary' placeholder='động mạch vành'> arteries.", vi: "Do mức cholesterol cao, chúng tôi nghi ngờ anh bị xơ vữa động mạch—các mảng bám tích tụ làm hẹp các động mạch vành." },
+    { speaker: "Doctor", full: "If a coronary vessel gets blocked, it can cause a myocardial infarction. I recommend scheduling an angiography, and we will monitor your blood pressure to avoid hypotension.", html: "If a coronary vessel gets blocked, it can cause a <input class='dialogue-input' data-ans='myocardial infarction' placeholder='nhồi máu cơ tim'>. I recommend scheduling an <input class='dialogue-input' data-ans='angiography' placeholder='chụp mạch máu'>, and we will monitor your blood pressure to avoid <input class='dialogue-input' data-ans='hypotension' placeholder='hạ huyết áp'>.", vi: "Nếu một mạch vành bị tắc nghẽn, nó có thể gây ra nhồi máu cơ tim. Tôi khuyên anh nên đặt lịch chụp mạch máu, và chúng tôi sẽ theo dõi huyết áp để tránh tình trạng hạ huyết áp." }
+  ]
+};
+
+function renderDialogues() {
+  ['d1', 'd2'].forEach((key, idx) => {
+    const container = document.getElementById(`dialogue-${idx + 1}`);
+    container.innerHTML = '';
+    dialoguesData[key].forEach(line => {
+      const bubble = document.createElement('div');
+      bubble.className = `chat-bubble ${line.speaker === 'Doctor' ? 'chat-doctor' : 'chat-patient'}`;
+      bubble.innerHTML = `
+        <div class="speaker-tag">
+          <span>${line.speaker === 'Doctor' ? '👨‍⚕️ DOCTOR' : '🧑 PATIENT'}</span>
+          <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.82rem;" onclick='speakText(${JSON.stringify(line.full)})'>🔊 Nghe câu thoại</button>
+        </div>
+        <div style="line-height: 2;">${line.html}</div>
+        <div class="vi-trans">${line.vi}</div>
+      `;
+      container.appendChild(bubble);
+    });
+  });
+}
+
+function checkDialogue() {
+  const inputs = document.querySelectorAll('.dialogue-input');
+  inputs.forEach(inp => {
+    const expected = inp.getAttribute('data-ans').toLowerCase().trim();
+    const actual = inp.value.toLowerCase().trim();
+    if (actual === expected) {
+      inp.style.borderColor = 'var(--success)';
+      inp.style.background = '#dcfce7';
+    } else {
+      inp.style.borderColor = 'var(--error)';
+      inp.style.background = '#fee2e2';
+      inp.value = expected;
+    }
+  });
+}
+
+function toggleDialogueHints() {
+  document.querySelectorAll('.vi-trans').forEach(el => {
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  });
+}
+
+// INITIALIZE APP
+renderVocabList();
+updateFlashcard();
+nextVisualQuiz();
+renderClinical();
+renderRootQuiz();
+renderDialogues();
+</script>
+</body>
+</html>
